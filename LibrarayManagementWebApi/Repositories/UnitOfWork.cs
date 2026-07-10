@@ -9,12 +9,12 @@ namespace LibrarayManagementWebApi.Repositories
         private readonly LiraryManagementWebApiContext _context;
 
         
-        public IBookRepository BookRepository { get; }
-        public IAuthorRepository AuthorRepository { get; }
-        public ICategoryRepository CategoryRepository { get; }
-        public IPublisherRepository PublisherRepository { get; } 
-        public IMemberRepository MemberRepository { get; }
-        public IBorrowRecordRepository BorrowRecordRepository { get; }
+        public IBookRepository Book { get; }
+        public IAuthorRepository Author { get; }
+        public ICategoryRepository Category { get; }
+        public IPublisherRepository Publisher { get; } 
+        public IMemberRepository Member { get; }
+        public IBorrowRecordRepository BorrowRecord { get; }
 
         public UnitOfWork(
      LiraryManagementWebApiContext context,
@@ -27,12 +27,12 @@ namespace LibrarayManagementWebApi.Repositories
         {
             _context = context;
 
-            BookRepository = bookRepository;
-            CategoryRepository = categoryRepository;
-            MemberRepository = memberRepository;
-            PublisherRepository = publisherRepository;
-            AuthorRepository = authorRepository;
-            BorrowRecordRepository = borrowRecordRepository;
+            Book = bookRepository;
+            Category = categoryRepository;
+            Member = memberRepository;
+            Publisher = publisherRepository;
+            Author = authorRepository;
+            BorrowRecord = borrowRecordRepository;
         }
 
         public void SaveChanges()

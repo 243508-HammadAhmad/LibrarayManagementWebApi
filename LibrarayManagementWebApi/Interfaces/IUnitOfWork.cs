@@ -2,17 +2,17 @@
 
 public interface IUnitOfWork
 {
-    IBookRepository BookRepository { get; }
+    IBookRepository Book { get; }
 
-    IAuthorRepository AuthorRepository { get; }
+    IAuthorRepository Author { get; }
 
-    ICategoryRepository CategoryRepository { get; }
+    ICategoryRepository Category { get; }
 
-    IPublisherRepository PublisherRepository { get; }
+    IPublisherRepository Publisher { get; }
 
-    IMemberRepository MemberRepository { get; }
+    IMemberRepository Member { get; }
 
-    IBorrowRecordRepository BorrowRecordRepository { get; }
+    IBorrowRecordRepository BorrowRecord { get; }
 
     void SaveChanges();
 }

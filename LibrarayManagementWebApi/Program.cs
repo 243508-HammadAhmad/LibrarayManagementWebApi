@@ -1,6 +1,8 @@
 using LibrarayManagementWebApi.Interfaces;
+using LibrarayManagementWebApi.Interfaces.IServices;
 using LibrarayManagementWebApi.Models;
 using LibrarayManagementWebApi.Repositories;
+using LibrarayManagementWebApi.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,6 +21,7 @@ builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IPublisherRepository, PublisherRepository>();
 builder.Services.AddScoped<IMemberRepository, MemberRepository>();
 builder.Services.AddScoped<IBorrowRecordRepository, BorrowRecordRepository>();
+builder.Services.AddScoped<IAuthorService, AuthorsService>();
 
 // Unit Of Work
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
