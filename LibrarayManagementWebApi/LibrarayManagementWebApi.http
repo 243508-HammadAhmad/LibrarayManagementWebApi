@@ -1,0 +1,6 @@
+@LibrarayManagementWebApi_HostAddress = http://localhost:5150
+
+GET {{LibrarayManagementWebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
