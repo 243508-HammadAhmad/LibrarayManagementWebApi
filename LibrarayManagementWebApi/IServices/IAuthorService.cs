@@ -1,6 +1,6 @@
 ﻿using LibrarayManagementWebApi.DTOs.AuthorDTOs;
 
-namespace LibrarayManagementWebApi.Interfaces.IServices
+namespace LibraryManagement.API.IServices
 {
     public interface IAuthorService
     {

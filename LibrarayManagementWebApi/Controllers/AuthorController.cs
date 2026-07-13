@@ -1,6 +1,6 @@
 ﻿
 using LibrarayManagementWebApi.DTOs.AuthorDTOs;
-using LibrarayManagementWebApi.Interfaces.IServices;
+using LibraryManagement.API.IServices;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LibrarayManagementWebApi.Controllers

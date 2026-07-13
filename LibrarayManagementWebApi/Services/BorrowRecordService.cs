@@ -1,7 +1,7 @@
 ﻿using LibrarayManagementWebApi.DTOs.BorrowBooksDTOs;
 using LibrarayManagementWebApi.Interfaces;
 using LibrarayManagementWebApi.Models;
-using LibrarayManagementWebApi.Interfaces.IServices;
+using LibraryManagement.API.IServices;
 
 namespace LibrarayManagementWebApi.Services
 {

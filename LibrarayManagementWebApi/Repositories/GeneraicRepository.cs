@@ -8,12 +8,12 @@ namespace LibrarayManagementWebApi.Repositories
     public class GeneraicRepository<T> : IGeneraicWriteRepository<T> where T : class
     {
         protected readonly LiraryManagementWebApiContext _context;
-        protected readonly DbSet<T> _dbSet; 
+        protected readonly DbSet<T> _dbSet;
 
         public GeneraicRepository(LiraryManagementWebApiContext context)
         {
             _context = context;
-            _dbSet = _context.Set<T>(); 
+            _dbSet = _context.GetDbSet<T>();
         }
 
         public IEnumerable<T> GetAll()

@@ -8,7 +8,7 @@ namespace LibrarayManagementWebApi.Configurations
     {
         public void Configure(EntityTypeBuilder<Author> entity)
         {
-            //entity.ToTable("Authors");
+            entity.ToTable("Authors");
 
             entity.HasKey(e => e.AuthorId)
                   .HasName("PK__Authors__70DAFC34709578C1");

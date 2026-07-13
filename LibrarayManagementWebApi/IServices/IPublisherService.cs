@@ -1,6 +1,6 @@
 ﻿using LibrarayManagementWebApi.DTOs.PublisherDTOs;
 
-namespace LibrarayManagementWebApi.Interfaces.IServices
+namespace LibraryManagement.API.IServices
 {
     public interface IPublisherService
     {

@@ -1,6 +1,6 @@
 ﻿using LibrarayManagementWebApi.DTOs.BorrowBooksDTOs;
-using LibrarayManagementWebApi.Interfaces.IServices;
 using LibrarayManagementWebApi.Services;
+using LibraryManagement.API.IServices;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LibrarayManagementWebApi.Controllers

@@ -8,6 +8,7 @@ namespace LibrarayManagementWebApi.Configurations
     {
         public void Configure(EntityTypeBuilder<BorrowRecord> entity)
         {
+            entity.ToTable("BorrowRecords");
             entity.HasKey(e => e.BorrowId)
                   .HasName("PK__BorrowRe__4295F83FD68A608D");
 

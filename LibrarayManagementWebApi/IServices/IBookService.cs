@@ -1,6 +1,6 @@
 ﻿using LibrarayManagementWebApi.DTOs.BookDTOs;
 
-namespace LibrarayManagementWebApi.Interfaces.IServices
+namespace LibraryManagement.API.IServices
 {
     public interface IBookService
     {

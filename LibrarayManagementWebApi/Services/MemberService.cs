@@ -1,7 +1,7 @@
 ﻿using LibrarayManagementWebApi.DTOs.MemberDTOs;
 using LibrarayManagementWebApi.Interfaces;
 using LibrarayManagementWebApi.Models;
-using LibrarayManagementWebApi.Interfaces.IServices;
+using LibraryManagement.API.IServices;
 
 namespace LibrarayManagementWebApi.Services
 {

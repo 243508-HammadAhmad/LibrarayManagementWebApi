@@ -1,7 +1,7 @@
 ﻿using LibrarayManagementWebApi.DTOs.CategoryDTOs;
 using LibrarayManagementWebApi.DTOs.MemberDTOs;
 
-namespace LibrarayManagementWebApi.Interfaces.IServices
+namespace LibraryManagement.API.IServices
 {
     public interface IcategoryService
     {
