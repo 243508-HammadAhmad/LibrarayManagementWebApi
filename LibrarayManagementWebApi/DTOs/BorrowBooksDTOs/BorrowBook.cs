@@ -1,10 +1,10 @@
 ﻿namespace LibrarayManagementWebApi.DTOs.BorrowBooksDTOs
 {
-    public class BorrowRecordDto
+    public class BorrowBook
     {
         public int BorrowId { get; set; }
 
-        public int FullName { get; set; }
+       
 
         public int BookId { get; set; }
 

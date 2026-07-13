@@ -1,13 +1,13 @@
-﻿using LibrarayManagementWebApi.DTOs.AuthorDTOs;
+﻿using LibrarayManagementWebApi.DTOs.BookDTOs;
 
 namespace LibrarayManagementWebApi.Interfaces.IServices
 {
     public interface IBookService
     {
-        IEnumerable<AuthorDto> GetAll();
-        AuthorDto? GetById(int id);
-        void Add(CreateAuthorDTOs dto);
-        void Update(UpdateAuthorDTOs dto);
+        IEnumerable<BookDto> GetAll();
+        BookDto? GetById(int id);
+        void Add(CreateBookDTOs dto);
+        void Update(UpdateBookDTOs dto);
         void Delete(int id);
 
     }

@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using LibrarayManagementWebApi.Interfaces.Generaic;
-using LibrarayManagementWebApi.Models;
 
 using System.Runtime.CompilerServices;
+using LibrarayManagementWebApi.Data;
 namespace LibrarayManagementWebApi.Repositories
 {
     public class GeneraicRepository<T>: IGeneraicReadRepository<T>,IGeneraicWriteRepository<T> where T : class

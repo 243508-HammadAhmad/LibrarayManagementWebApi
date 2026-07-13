@@ -1,6 +1,6 @@
-﻿using LibrarayManagementWebApi.Interfaces;
+﻿using LibrarayManagementWebApi.Data;
+using LibrarayManagementWebApi.Interfaces;
 using LibrarayManagementWebApi.Interfaces.Generaic;
-using LibrarayManagementWebApi.Models;
 namespace LibrarayManagementWebApi.Repositories
 {
     public class UnitOfWork:IUnitOfWork

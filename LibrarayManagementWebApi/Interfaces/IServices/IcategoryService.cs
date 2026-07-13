@@ -1,4 +1,4 @@
-﻿using LibrarayManagementWebApi.DTOs.AuthorDTOs;
+﻿
 using LibrarayManagementWebApi.DTOs.CategoryDTOs;
 using LibrarayManagementWebApi.DTOs.MemberDTOs;
 
@@ -8,8 +8,8 @@ namespace LibrarayManagementWebApi.Interfaces.IServices
     {
         IEnumerable<CategoryDto> GetAll();
         CategoryDto? GetById(int id);
-        void Add(CreateMemberDTOs dto);
-        void Update(UpdateMemberDTOs dto);
+        void Add(CreateCategoryDTOs dto);
+        void Update(UpdateCategoryDTOs dto);
         void Delete(int id);
 
     }
