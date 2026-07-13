@@ -1,7 +1,7 @@
-﻿using LibrarayManagementWebApi.Interfaces.IServices;
-using LibrarayManagementWebApi.DTOs.BookDTOs;
+﻿using LibrarayManagementWebApi.DTOs.BookDTOs;
 using LibrarayManagementWebApi.Interfaces;
 using LibrarayManagementWebApi.Models;
+using LibrarayManagementWebApi.Interfaces.IServices;
 
 namespace LibrarayManagementWebApi.Services
 {
@@ -16,7 +16,7 @@ namespace LibrarayManagementWebApi.Services
 
         public IEnumerable<BookDto> GetAll()
         {
-            var books = _unitOfWork.Book.GetAll();
+            var books = _unitOfWork.Repository<IBookRepository>().GetAll();
 
             return books.Select(b => new BookDto
             {
@@ -34,7 +34,7 @@ namespace LibrarayManagementWebApi.Services
 
         public BookDto? GetById(int id)
         {
-            var book = _unitOfWork.Book.GetById(id);
+            var book = _unitOfWork.Repository<IBookRepository>().GetById(id);
 
             if (book == null)
                 return null;
@@ -67,13 +67,13 @@ namespace LibrarayManagementWebApi.Services
                 PublisherId = dto.PublisherId
             };
 
-            _unitOfWork.Book.Add(book);
+            _unitOfWork.Repository<IBookRepository>().Add(book);
             _unitOfWork.SaveChanges();
         }
 
         public void Update(UpdateBookDTOs dto)
         {
-            var book = _unitOfWork.Book.GetById(dto.BookId);
+            var book = _unitOfWork.Repository<IBookRepository>().GetById(dto.BookId);
 
             
             if (book == null)
@@ -88,18 +88,18 @@ namespace LibrarayManagementWebApi.Services
             book.CategoryId = dto.CategoryName;
             book.PublisherId = dto.PublisherName;
 
-            _unitOfWork.Book.Update(book);
+            _unitOfWork.Repository<IBookRepository>().Update(book);
             _unitOfWork.SaveChanges();
         }
 
         public void Delete(int id)
         {
-            var book = _unitOfWork.Book.GetById(id);
+            var book = _unitOfWork.Repository<IBookRepository>().GetById(id);
 
             if (book == null)
                 return;
 
-            _unitOfWork.Book.Delete(book);
+            _unitOfWork.Repository<IBookRepository>().Delete(book);
             _unitOfWork.SaveChanges();
         }
     }

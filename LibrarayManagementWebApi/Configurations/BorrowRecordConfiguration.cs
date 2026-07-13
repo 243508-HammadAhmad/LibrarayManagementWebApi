@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace LibrarayManagementWebApi.Data.Configurations
+namespace LibrarayManagementWebApi.Configurations
 {
     public class BorrowRecordConfiguration : IEntityTypeConfiguration<BorrowRecord>
     {

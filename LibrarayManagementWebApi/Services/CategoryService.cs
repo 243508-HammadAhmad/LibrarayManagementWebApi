@@ -1,7 +1,7 @@
-﻿using LibrarayManagementWebApi.Interfaces.IServices;
-using LibrarayManagementWebApi.DTOs.CategoryDTOs;
+﻿using LibrarayManagementWebApi.DTOs.CategoryDTOs;
 using LibrarayManagementWebApi.Interfaces;
 using LibrarayManagementWebApi.Models;
+using LibrarayManagementWebApi.Interfaces.IServices;
 
 namespace LibrarayManagementWebApi.Services
 {
@@ -16,7 +16,7 @@ namespace LibrarayManagementWebApi.Services
 
         public IEnumerable<CategoryDto> GetAll()
         {
-            var categories = _unitOfWork.Category.GetAll();
+            var categories = _unitOfWork.Repository<ICategoryRepository>().GetAll();
 
             return categories.Select(c => new CategoryDto
             {
@@ -27,7 +27,7 @@ namespace LibrarayManagementWebApi.Services
 
         public CategoryDto? GetById(int id)
         {
-            var category = _unitOfWork.Category.GetById(id);
+            var category = _unitOfWork.Repository<ICategoryRepository>().GetById(id);
 
             if (category == null)
                 return null;
@@ -46,30 +46,30 @@ namespace LibrarayManagementWebApi.Services
                 CategoryName = dto.CategoryName
             };
 
-            _unitOfWork.Category.Add(category);
+            _unitOfWork.Repository<ICategoryRepository>().Add(category);
             _unitOfWork.SaveChanges();
         }
 
         public void Update(UpdateCategoryDTOs dto)
         {
-            var category = _unitOfWork.Category.GetById(dto.CategoryId);
+            var category = _unitOfWork.Repository<ICategoryRepository>().GetById(dto.CategoryId);
             if (category == null)
                 return;
 
             category.CategoryName = dto.CategoryName;
 
-            _unitOfWork.Category.Update(category);
+            _unitOfWork.Repository<ICategoryRepository>().Update(category);
             _unitOfWork.SaveChanges();
         }
 
         public void Delete(int id)
         {
-            var category = _unitOfWork.Category.GetById(id);
+            var category = _unitOfWork.Repository<ICategoryRepository>().GetById(id);
 
             if (category == null)
                 return;
 
-            _unitOfWork.Category.Delete(category);
+            _unitOfWork.Repository<ICategoryRepository>().Delete(category);
             _unitOfWork.SaveChanges();
         }
     }

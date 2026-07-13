@@ -1,22 +1,23 @@
-﻿using LibrarayManagementWebApi.Interfaces.IServices;
-using LibrarayManagementWebApi.DTOs.AuthorDTOs;
+﻿using LibrarayManagementWebApi.DTOs.AuthorDTOs;
 
 
 
 using LibrarayManagementWebApi.Models;
+using LibrarayManagementWebApi.Interfaces;
+using LibrarayManagementWebApi.Interfaces.IServices;
 
 namespace LibrarayManagementWebApi.Services
 {
-    public class AuthorsService:IAuthorService
+    public class AuthorService:IAuthorService
     {
         protected IUnitOfWork _unitOfWork;
-        public AuthorsService(IUnitOfWork unitOfWork)
+        public AuthorService(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }
         public IEnumerable<AuthorDto> GetAll()
         {
-            var authors = _unitOfWork.Author.GetAll();
+            var authors = _unitOfWork.Repository<IAuthorRepository>().GetAll();
 
             return authors.Select(a => new AuthorDto
             {
@@ -29,7 +30,7 @@ namespace LibrarayManagementWebApi.Services
 
         public AuthorDto? GetById(int id)
         {
-            var author = _unitOfWork.Author.GetById(id);
+            var author = _unitOfWork.Repository<IAuthorRepository>().GetById(id);
 
             if (author == null)
                 return null;
@@ -49,19 +50,19 @@ namespace LibrarayManagementWebApi.Services
                 Name = dto.Name,
                 Country = dto.Country
             };
-            _unitOfWork.Author.Add(author);
+            _unitOfWork.Repository<IAuthorRepository>().Add(author);
             _unitOfWork.SaveChanges();
 
 
         }
 
         public void Update(UpdateAuthorDTOs dto)
-        {var author=_unitOfWork.Author.GetById(dto.AuthorId);
+        {var author=_unitOfWork.Repository<IAuthorRepository>().GetById(dto.AuthorId);
 
             author.Name = dto.Name;
             author.Country = dto.Country;
 
-            _unitOfWork.Author.Update(author);
+            _unitOfWork.Repository<IAuthorRepository>().Update(author);
             _unitOfWork.SaveChanges();
             
         }
@@ -69,12 +70,12 @@ namespace LibrarayManagementWebApi.Services
         public void Delete(int id)
         { 
 
-            var author = _unitOfWork.Author.GetById(id);
+            var author = _unitOfWork.Repository<IAuthorRepository>().GetById(id);
             if(author == null)
            return; 
 
             
-            _unitOfWork.Author.Delete(author);
+            _unitOfWork.Repository<IAuthorRepository>().Delete(author);
             _unitOfWork.SaveChanges();
             
                             }

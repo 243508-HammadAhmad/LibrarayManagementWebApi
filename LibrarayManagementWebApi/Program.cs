@@ -1,37 +1,38 @@
 using LibrarayManagementWebApi.Data;
 using LibrarayManagementWebApi.Interfaces;
-using LibrarayManagementWebApi.Interfaces.IServices;
+using LibrarayManagementWebApi.Interfaces.Generaic;
 using LibrarayManagementWebApi.Repositories;
-using LibrarayManagementWebApi.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// DbContext
+
 builder.Services.AddDbContext<LiraryManagementWebApiContext>(options =>
 {
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 
-// Repositories
-builder.Services.AddScoped<IBookRepository, BookRepository>();
-builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
-builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
-builder.Services.AddScoped<IPublisherRepository, PublisherRepository>();
-builder.Services.AddScoped<IMemberRepository, MemberRepository>();
-builder.Services.AddScoped<IBorrowRecordRepository, BorrowRecordRepository>();
 
+builder.Services.AddScoped(
+    typeof(IGeneraicWriteRepository<>),typeof(GeneraicRepository<>));
+
+//Scrutor
+
+builder.Services.Scan(scan => scan
+    .FromAssemblyOf<Program>()
+
+    .AddClasses(c => c.Where(t => t.Name.EndsWith("Repository")))
+    .AsImplementedInterfaces()
+    .WithScopedLifetime()
+
+    .AddClasses(c => c.Where(t => t.Name.EndsWith("Service")))
+       .AsImplementedInterfaces()
+    .WithScopedLifetime()
+);
+builder.Services.AddScoped<IRepositoryFactory, RepositoryFactory>();
 // Unit Of Work
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-
-
-builder.Services.AddScoped<IAuthorService, AuthorsService>();
-builder.Services.AddScoped<IBookService, BookService>();
-builder.Services.AddScoped<IcategoryService, CategoriesService>();
-builder.Services.AddScoped<IMemberService, MembersService>();
-builder.Services.AddScoped<IBorrowBookService, BorrowRecordService>();
-builder.Services.AddScoped<IPublisherService, PublisherService>(); 
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

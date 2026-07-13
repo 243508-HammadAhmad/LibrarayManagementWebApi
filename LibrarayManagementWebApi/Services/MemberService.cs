@@ -1,7 +1,7 @@
-﻿using LibrarayManagementWebApi.Interfaces.IServices;
-using LibrarayManagementWebApi.DTOs.MemberDTOs;
+﻿using LibrarayManagementWebApi.DTOs.MemberDTOs;
 using LibrarayManagementWebApi.Interfaces;
 using LibrarayManagementWebApi.Models;
+using LibrarayManagementWebApi.Interfaces.IServices;
 
 namespace LibrarayManagementWebApi.Services
 {
@@ -16,7 +16,7 @@ namespace LibrarayManagementWebApi.Services
 
         public IEnumerable<MemberDto> GetAll()
         {
-            var members = _unitOfWork.Member.GetAll();
+            var members = _unitOfWork.Repository<IMemberRepository>().GetAll();
 
             return members.Select(m => new MemberDto
             {
@@ -30,7 +30,7 @@ namespace LibrarayManagementWebApi.Services
 
         public MemberDto? GetById(int id)
         {
-            var member = _unitOfWork.Member.GetById(id);
+            var member = _unitOfWork.Repository<IMemberRepository>().GetById(id);
 
             if (member == null)
                 return null;
@@ -55,13 +55,13 @@ namespace LibrarayManagementWebApi.Services
                 Address = dto.Address
             };
 
-            _unitOfWork.Member.Add(member);
+            _unitOfWork.Repository<IMemberRepository>().Add(member);
             _unitOfWork.SaveChanges();
         }
 
         public void Update(UpdateMemberDTOs dto)
         {
-            var member = _unitOfWork.Member.GetById(dto.MemberId);
+            var member = _unitOfWork.Repository<IMemberRepository>().GetById(dto.MemberId);
 
            
             if (member == null)
@@ -72,18 +72,18 @@ namespace LibrarayManagementWebApi.Services
             member.Phone = dto.Phone;
             member.Address = dto.Address;
 
-            _unitOfWork.Member.Update(member);
+            _unitOfWork.Repository<IMemberRepository>().Update(member);
             _unitOfWork.SaveChanges();
         }
 
         public void Delete(int id)
         {
-            var member = _unitOfWork.Member.GetById(id);
+            var member = _unitOfWork.Repository<IMemberRepository>().GetById(id);
 
             if (member == null)
                 return;
 
-            _unitOfWork.Member.Delete(member);
+            _unitOfWork.Repository<IMemberRepository>().Delete(member);
             _unitOfWork.SaveChanges();
         }
     }

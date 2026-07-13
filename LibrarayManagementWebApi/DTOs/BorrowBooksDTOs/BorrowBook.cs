@@ -2,9 +2,9 @@
 {
     public class BorrowBook
     {
-        public int BorrowId { get; set; }
+        public int memberId { get; set; }
 
-       
+
 
         public int BookId { get; set; }
 

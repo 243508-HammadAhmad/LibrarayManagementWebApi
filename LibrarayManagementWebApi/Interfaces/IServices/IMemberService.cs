@@ -1,5 +1,4 @@
-﻿
-using LibrarayManagementWebApi.DTOs.MemberDTOs;
+﻿using LibrarayManagementWebApi.DTOs.MemberDTOs;
 
 namespace LibrarayManagementWebApi.Interfaces.IServices
 {

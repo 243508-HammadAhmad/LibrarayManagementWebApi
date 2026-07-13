@@ -5,36 +5,23 @@ namespace LibrarayManagementWebApi.Repositories
 {
     public class UnitOfWork:IUnitOfWork
     {
-        
-        private readonly LiraryManagementWebApiContext _context;
 
-        
-        public IBookRepository Book { get; }
-        public IAuthorRepository Author { get; }
-        public ICategoryRepository Category { get; }
-        public IPublisherRepository Publisher { get; } 
-        public IMemberRepository Member { get; }
-        public IBorrowRecordRepository BorrowRecord { get; }
+        private readonly LiraryManagementWebApiContext _context;
+        private readonly IRepositoryFactory _repositoryFactory;
 
         public UnitOfWork(
-     LiraryManagementWebApiContext context,
-     IBookRepository bookRepository,
-     ICategoryRepository categoryRepository,
-     IMemberRepository memberRepository,
-     IPublisherRepository publisherRepository,
-     IAuthorRepository authorRepository,
-     IBorrowRecordRepository borrowRecordRepository)
+            LiraryManagementWebApiContext context,
+            IRepositoryFactory repositoryFactory)
         {
             _context = context;
-
-            Book = bookRepository;
-            Category = categoryRepository;
-            Member = memberRepository;
-            Publisher = publisherRepository;
-            Author = authorRepository;
-            BorrowRecord = borrowRecordRepository;
+            _repositoryFactory = repositoryFactory;
         }
 
+        public TRepository Repository<TRepository>()
+            where TRepository : class
+        {
+            return _repositoryFactory.GetRepository<TRepository>();
+        }
         public void SaveChanges()
         {
             _context.SaveChanges();

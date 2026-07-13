@@ -1,7 +1,7 @@
-﻿using LibrarayManagementWebApi.Interfaces.IServices;
-using LibrarayManagementWebApi.DTOs.BorrowBooksDTOs;
+﻿using LibrarayManagementWebApi.DTOs.BorrowBooksDTOs;
 using LibrarayManagementWebApi.Interfaces;
 using LibrarayManagementWebApi.Models;
+using LibrarayManagementWebApi.Interfaces.IServices;
 
 namespace LibrarayManagementWebApi.Services
 {
@@ -16,12 +16,13 @@ namespace LibrarayManagementWebApi.Services
 
         public IEnumerable<BorrowBook> GetAll()
         {
-            var records = _unitOfWork.BorrowRecord.GetAll();
+            var records = _unitOfWork.Repository<IBorrowRecordRepository>().GetAll();
 
             return records.Select(r => new BorrowBook
             {
-                BorrowId = r.BorrowId,
+                
                 BookId = r.BookId,
+                memberId = r.MemberId,
                 BorrowDate = r.BorrowDate,
                 ReturnDate = r.ReturnDate
             });
@@ -29,14 +30,14 @@ namespace LibrarayManagementWebApi.Services
 
         public BorrowBook? GetById(int id)
         {
-            var record = _unitOfWork.BorrowRecord.GetById(id);
+            var record = _unitOfWork.Repository<IBorrowRecordRepository>().GetById(id);
 
             if (record == null)
                 return null;
 
             return new BorrowBook
             {
-                BorrowId = record.BorrowId,
+               
                 BookId = record.BookId,
                 BorrowDate = record.BorrowDate,
                 ReturnDate = record.ReturnDate
@@ -53,13 +54,13 @@ namespace LibrarayManagementWebApi.Services
                 ReturnDate = dto.ReturnDate
             };
 
-            _unitOfWork.BorrowRecord.Add(record);
+            _unitOfWork.Repository<IBorrowRecordRepository>().Add(record);
             _unitOfWork.SaveChanges();
         }
 
         public void Update(UpdateBorrowBookDTOs dto)
         {
-            var record = _unitOfWork.BorrowRecord.GetById(dto.BorrowRecordId);
+            var record = _unitOfWork.Repository<IBorrowRecordRepository>().GetById(dto.BorrowRecordId);
 
             if (record == null)
                 return;
@@ -69,18 +70,18 @@ namespace LibrarayManagementWebApi.Services
             record.BorrowDate = dto.BorrowDate;
             record.ReturnDate = dto.ReturnDate;
 
-            _unitOfWork.BorrowRecord.Update(record);
+            _unitOfWork.Repository<IBorrowRecordRepository>().Update(record);
             _unitOfWork.SaveChanges();
         }
 
         public void Delete(int id)
         {
-            var record = _unitOfWork.BorrowRecord.GetById(id);
+            var record = _unitOfWork.Repository<IBorrowRecordRepository>()  .GetById(id);
 
             if (record == null)
                 return;
 
-            _unitOfWork.BorrowRecord.Delete(record);
+            _unitOfWork.Repository<IBorrowRecordRepository>().Delete(record);
             _unitOfWork.SaveChanges();
         }
     }
