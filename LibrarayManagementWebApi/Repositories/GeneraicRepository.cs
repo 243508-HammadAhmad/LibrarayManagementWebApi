@@ -1,20 +1,20 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using LibrarayManagementWebApi.Interfaces.Generaic;
-
-using System.Runtime.CompilerServices;
 using LibrarayManagementWebApi.Data;
+
 namespace LibrarayManagementWebApi.Repositories
 {
-    public class GeneraicRepository<T>: IGeneraicReadRepository<T>,IGeneraicWriteRepository<T> where T : class
+    
+    public class GeneraicRepository<T> : IGeneraicWriteRepository<T> where T : class
     {
         protected readonly LiraryManagementWebApiContext _context;
-        protected readonly DbSet<T> _dbSet;
 
         public GeneraicRepository(LiraryManagementWebApiContext context)
         {
             _context = context;
-            _dbSet = _context.Set<T>();
         }
+       
+        protected DbSet<T> _dbSet => _context.Set<T>();
 
         public IEnumerable<T> GetAll()
         {
@@ -30,24 +30,15 @@ namespace LibrarayManagementWebApi.Repositories
         {
             _dbSet.Add(entity);
         }
+
         public void Update(T entity)
         {
             _dbSet.Update(entity);
         }
+
         public void Delete(T entity)
         {
             _dbSet.Remove(entity);
         }
-
-
-
-
-
     }
-
-
-
-
-
-
 }
