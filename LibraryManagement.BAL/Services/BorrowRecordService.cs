@@ -1,16 +1,18 @@
-﻿using Shared.DTO.BorrowBooksDTOs;
-using DAL.Models;
-using DAL.Interfaces;
+﻿using AutoMapper;
 using BAL.IServices;
+using DAL.Interfaces;
+using DAL.Models;
+using DAL.Repositories;
+using Shared.DTO.BorrowBooksDTOs;
 
 namespace BAL.Services
 {
     public class BorrowRecordService : IBorrowBookService
-    {
-        protected readonly IUnitOfWork _unitOfWork;
-
-        public BorrowRecordService(IUnitOfWork unitOfWork)
+    {private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
+        public BorrowRecordService(IUnitOfWork unitOfWork, IMapper mapper)
         {
+            _mapper = mapper;
             _unitOfWork = unitOfWork;
         }
 
@@ -18,14 +20,7 @@ namespace BAL.Services
         {
             var records = _unitOfWork.Repository<IBorrowRecordRepository>().GetAll();
 
-            return records.Select(r => new BorrowBook
-            {
-                
-                BookId = r.BookId,
-                memberId = r.MemberId,
-                BorrowDate = r.BorrowDate,
-                ReturnDate = r.ReturnDate
-            });
+            return _mapper.Map<IEnumerable<BorrowBook>>(records);
         }
 
         public BorrowBook? GetById(int id)
@@ -35,24 +30,12 @@ namespace BAL.Services
             if (record == null)
                 return null;
 
-            return new BorrowBook
-            {
-               
-                BookId = record.BookId,
-                BorrowDate = record.BorrowDate,
-                ReturnDate = record.ReturnDate
-            };
+            return _mapper.Map<BorrowBook>(record);
         }
 
         public void Add(CreateBorrowBookDTOs dto)
         {
-            var record = new BorrowRecord
-            {
-                BookId = dto.BookId,
-                MemberId = dto.MemberId,
-                BorrowDate = dto.BorrowDate,
-                ReturnDate = dto.ReturnDate
-            };
+            BorrowRecord record=_mapper.Map<BorrowRecord>(dto);
 
             _unitOfWork.Repository<IBorrowRecordRepository>().Add(record);
             _unitOfWork.SaveChanges();
@@ -64,11 +47,7 @@ namespace BAL.Services
 
             if (record == null)
                 return;
-
-            record.BookId = dto.BookId;
-            record.MemberId = dto.MemberId;
-            record.BorrowDate = dto.BorrowDate;
-            record.ReturnDate = dto.ReturnDate;
+            _mapper.Map(dto, record);
 
             _unitOfWork.Repository<IBorrowRecordRepository>().Update(record);
             _unitOfWork.SaveChanges();

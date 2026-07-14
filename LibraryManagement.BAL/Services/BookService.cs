@@ -2,15 +2,18 @@
 using DAL.Models;
 using DAL.Interfaces;
 using BAL.IServices;
+using AutoMapper;
 
 namespace BAL.Services
 {
     public class BookService : IBookService
     {
         protected readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        public BookService(IUnitOfWork unitOfWork)
+        public BookService(IUnitOfWork unitOfWork,IMapper mapper)
         {
+            _mapper = mapper;
             _unitOfWork = unitOfWork;
         }
 
@@ -18,20 +21,8 @@ namespace BAL.Services
         {
             var books = _unitOfWork.Repository<IBookRepository>().GetAll();
 
-            return books.Select(b => new BookDto
-            {
-                BookId = b.BookId,
-                 Title = b.Title,
-               Isbn = b.Isbn,
-                Price = b.Price,
-                PublishedYear = b.PublishedYear,
-                Stock = b.Stock,
-                AuthorId = b.AuthorId,
-                CategoryId = b.CategoryId,
-                PublisherId = b.PublisherId
-            });
+            return _mapper.Map<IEnumerable<BookDto>>(books);
         }
-
         public BookDto? GetById(int id)
         {
             var book = _unitOfWork.Repository<IBookRepository>().GetById(id);
@@ -39,33 +30,12 @@ namespace BAL.Services
             if (book == null)
                 return null;
 
-            return new BookDto
-            {
-                BookId = book.BookId,
-                Title = book.Title,
-                Isbn = book.Isbn,
-                Price = book.Price,
-                PublishedYear = book.PublishedYear,
-                Stock = book.Stock,
-                AuthorId = book.AuthorId,
-                CategoryId = book.CategoryId,
-                PublisherId = book.PublisherId
-            };
+            return _mapper.Map<BookDto>(book);
         }
 
         public void Add(CreateBookDTOs dto)
         {
-            var book = new Book
-            {
-                Title = dto.Title,
-                Isbn = dto.Isbn,
-                Price = dto.Price,
-                PublishedYear = dto.PublishedYear,
-                Stock = dto.Stock,
-                AuthorId = dto.AuthorId,
-                CategoryId = dto.CategoryId,
-                PublisherId = dto.PublisherId
-            };
+            Book book = _mapper.Map<Book>(dto);
 
             _unitOfWork.Repository<IBookRepository>().Add(book);
             _unitOfWork.SaveChanges();
@@ -79,14 +49,7 @@ namespace BAL.Services
             if (book == null)
                 return;
 
-            book.Title = dto.Title;
-            book.Price = dto.Price;
-            book.Stock = dto.Stock;
-
-           
-            book.AuthorId = dto.Name;
-            book.CategoryId = dto.CategoryName;
-            book.PublisherId = dto.PublisherName;
+            _mapper.Map(dto, book);
 
             _unitOfWork.Repository<IBookRepository>().Update(book);
             _unitOfWork.SaveChanges();

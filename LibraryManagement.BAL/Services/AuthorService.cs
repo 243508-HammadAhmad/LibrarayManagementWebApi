@@ -1,27 +1,26 @@
-﻿using Shared.DTO.AuthorDTOs;
-using DAL.Models;
-using DAL.Interfaces;
+﻿using AutoMapper;
 using BAL.IServices;
+using BAL.Mappings;
+using DAL.Interfaces;
+using DAL.Models;
+using Shared.DTO.AuthorDTOs;
 
 namespace BAL.Services
 {
     public class AuthorService:IAuthorService
     {
-        protected IUnitOfWork _unitOfWork;
-        public AuthorService(IUnitOfWork unitOfWork)
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
+        public AuthorService(IUnitOfWork unitOfWork,IMapper mappings)
         {
             _unitOfWork = unitOfWork;
+            _mapper = mappings;
         }
         public IEnumerable<AuthorDto> GetAll()
         {
             var authors = _unitOfWork.Repository<IAuthorRepository>().GetAll();
 
-            return authors.Select(a => new AuthorDto
-            {
-                AuthorId = a.AuthorId,
-                Name = a.Name,
-                Country=a.Country
-            });
+            return _mapper.Map<IEnumerable<AuthorDto>>(authors);
         }
 
 
@@ -32,21 +31,12 @@ namespace BAL.Services
             if (author == null)
                 return null;
 
-            return new AuthorDto
-            {
-                AuthorId = author.AuthorId,
-                Name = author.Name,
-                Country = author.Country
-            };
+            return _mapper.Map<AuthorDto>(author);
         }
 
         public void Add(CreateAuthorDTO dto) {
 
-            var author=new Author
-            {
-                Name = dto.Name,
-                Country = dto.Country
-            };
+            Author author = _mapper.Map<Author>(dto);
             _unitOfWork.Repository<IAuthorRepository>().Add(author);
             _unitOfWork.SaveChanges();
 
@@ -56,8 +46,7 @@ namespace BAL.Services
         public void Update(UpdateAuthorDTO dto)
         {var author=_unitOfWork.Repository<IAuthorRepository>().GetById(dto.AuthorId);
 
-            author.Name = dto.Name;
-            author.Country = dto.Country;
+            _mapper.Map(dto, author);
 
             _unitOfWork.Repository<IAuthorRepository>().Update(author);
             _unitOfWork.SaveChanges();

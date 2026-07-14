@@ -1,9 +1,9 @@
-using DAL.Repositories;
 using BAL.IServices;
+using BAL.Mappings;
 using DAL.Data;
 using DAL.Interfaces;
 using DAL.Interfaces.Generaic; 
-
+using DAL.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,9 +13,8 @@ builder.Services.AddDbContext<APPDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection"));
 });
-
-
-
+builder.Services.AddScoped<IAppDbContext>(provider =>
+    provider.GetRequiredService<APPDbContext>());
 
 builder.Services.AddScoped(
     typeof(IGeneraicWriteRepository<>), typeof(GeneraicRepository<>));
@@ -34,6 +33,8 @@ builder.Services.Scan(scan => scan
     .AsImplementedInterfaces()
     .WithScopedLifetime()
 );
+
+builder.Services.AddAutoMapper(typeof(AuthorProfile));
 
 // Register your structural Patterns
 builder.Services.AddScoped<IRepositoryFactory, RepositoryFactory>();

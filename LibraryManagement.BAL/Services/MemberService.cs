@@ -2,15 +2,19 @@
 using DAL.Models;
 using DAL.Interfaces;
 using BAL.IServices;
+using System.Runtime.CompilerServices;
+using BAL.Mappings;
+using AutoMapper;
 
 namespace BAL.Services
 {
     public class MembersService : IMemberService
     {
         protected readonly IUnitOfWork _unitOfWork;
-
-        public MembersService(IUnitOfWork unitOfWork)
+        private readonly IMapper _mapper;
+        public MembersService(IUnitOfWork unitOfWork,IMapper mapper)
         {
+            _mapper = mapper;
             _unitOfWork = unitOfWork;
         }
 
@@ -18,14 +22,7 @@ namespace BAL.Services
         {
             var members = _unitOfWork.Repository<IMemberRepository>().GetAll();
 
-            return members.Select(m => new MemberDto
-            {
-                MemberId = m.MemberId,
-                FullName = m.FullName,
-                Email = m.Email,
-                Phone = m.Phone,
-                Address = m.Address
-            });
+            return _mapper.Map<IEnumerable<MemberDto>>(members);
         }
 
         public MemberDto? GetById(int id)
@@ -35,25 +32,12 @@ namespace BAL.Services
             if (member == null)
                 return null;
 
-            return new MemberDto
-            {
-                MemberId = member.MemberId,
-                FullName = member.FullName,
-                Email = member.Email,
-                Phone = member.Phone,
-                Address = member.Address
-            };
+            return _mapper.Map<MemberDto>(member);
         }
 
         public void Add(CreateMemberDTOs dto)
         {
-            var member = new Member
-            {
-                FullName = dto.FullName,
-                Email = dto.Email,
-                Phone = dto.Phone,
-                Address = dto.Address
-            };
+           Member member= _mapper.Map<Member>(dto);
 
             _unitOfWork.Repository<IMemberRepository>().Add(member);
             _unitOfWork.SaveChanges();
@@ -67,11 +51,7 @@ namespace BAL.Services
             if (member == null)
                 return;
 
-            member.FullName = dto.FullName;
-            member.Email = dto.Email;
-            member.Phone = dto.Phone;
-            member.Address = dto.Address;
-
+            _mapper.Map(dto, member);
             _unitOfWork.Repository<IMemberRepository>().Update(member);
             _unitOfWork.SaveChanges();
         }

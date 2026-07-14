@@ -2,15 +2,17 @@
 using DAL.Models;
 using DAL.Interfaces;
 using BAL.IServices;
+using AutoMapper;
 
 namespace BAL.Services
 {
     public class CategoriesService : IcategoryService
     {
         protected readonly IUnitOfWork _unitOfWork;
-
-        public CategoriesService(IUnitOfWork unitOfWork)
+        private readonly IMapper _mapper;
+        public CategoriesService(IUnitOfWork unitOfWork,IMapper mapper)
         {
+            _mapper = mapper;
             _unitOfWork = unitOfWork;
         }
 
@@ -18,11 +20,7 @@ namespace BAL.Services
         {
             var categories = _unitOfWork.Repository<ICategoryRepository>().GetAll();
 
-            return categories.Select(c => new CategoryDto
-            {
-                CategoryId = c.CategoryId,
-                CategoryName = c.CategoryName
-            });
+            return _mapper.Map<IEnumerable<CategoryDto>>(categories);
         }
 
         public CategoryDto? GetById(int id)
@@ -32,19 +30,12 @@ namespace BAL.Services
             if (category == null)
                 return null;
 
-            return new CategoryDto
-            {
-                CategoryId = category.CategoryId,
-                CategoryName = category.CategoryName
-            };
+            return _mapper.Map<CategoryDto>(category);
         }
 
         public void Add(CreateCategoryDTOs dto)
         {
-            var category = new Category
-            {
-                CategoryName = dto.CategoryName
-            };
+            Category category=_mapper.Map<Category>(dto);
 
             _unitOfWork.Repository<ICategoryRepository>().Add(category);
             _unitOfWork.SaveChanges();
@@ -56,7 +47,7 @@ namespace BAL.Services
             if (category == null)
                 return;
 
-            category.CategoryName = dto.CategoryName;
+            _mapper.Map(dto, category);
 
             _unitOfWork.Repository<ICategoryRepository>().Update(category);
             _unitOfWork.SaveChanges();

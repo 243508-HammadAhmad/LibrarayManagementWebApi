@@ -2,26 +2,25 @@
 using DAL.Models;
 using DAL.Interfaces;
 using BAL.IServices;
+using BAL.Mappings;
+using AutoMapper;
 
 namespace BAL.Services
 {
     public class PublisherService :IPublisherService
     {
         protected IUnitOfWork _unitOfWork;
-        public PublisherService(IUnitOfWork unitOfWork)
+        private readonly IMapper _mapper;
+        public PublisherService(IUnitOfWork unitOfWork,IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
         public IEnumerable<PublisherDto> GetAll()
         {
             var publishers = _unitOfWork.Repository<IPublisherRepository>().GetAll();
 
-            return publishers.Select(a => new PublisherDto
-            {
-                PublisherId = a.PublisherId,
-                PublisherName = a.PublisherName,
-                City = a.City
-            });
+            return _mapper.Map<IEnumerable<PublisherDto>>(publishers);
         }
 
 
@@ -32,22 +31,15 @@ namespace BAL.Services
             if (publishers == null)
                 return null;
 
-            return new PublisherDto
-            {
-                PublisherId = publishers.PublisherId,
-                PublisherName = publishers.PublisherName,
-                City = publishers.City,
-            };
-        }
+            return _mapper.Map<PublisherDto>(publishers);
+                 
+                }
 
         public void Add(CreatePublisherDTOs dto)
         {
 
-            var publisher = new Publisher
-            {
-                PublisherName = dto.PublisherName,
-                City = dto.City
-            };
+            Publisher publisher = _mapper.Map<Publisher>(dto);
+
             _unitOfWork.Repository<IPublisherRepository>().Add(publisher);
             _unitOfWork.SaveChanges();
 
@@ -58,8 +50,7 @@ namespace BAL.Services
         {
             var publisher = _unitOfWork.Repository<IPublisherRepository>().GetById(dto.PublisherId);
 
-            publisher.PublisherName = dto.PublisherName;
-            publisher.City = dto.City;
+            _mapper.Map(dto, publisher);
 
             _unitOfWork.Repository<IPublisherRepository>().Update(publisher);
             _unitOfWork.SaveChanges();

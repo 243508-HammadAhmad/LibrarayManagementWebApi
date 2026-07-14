@@ -7,10 +7,10 @@ namespace DAL.Repositories
 {
     public class GeneraicRepository<T> : IGeneraicWriteRepository<T> where T : class
     {
-        protected readonly Data.APPDbContext _context;
+        protected readonly APPDbContext _context;
         protected readonly DbSet<T> _dbSet;
 
-        public GeneraicRepository(Data.APPDbContext context)
+        public GeneraicRepository(APPDbContext context)
         {
             _context = context;
             _dbSet = _context.GetDbSet<T>();
