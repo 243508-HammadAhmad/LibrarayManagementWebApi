@@ -1,9 +1,9 @@
 ﻿
-using LibrarayManagementWebApi.DTOs.AuthorDTOs;
-using LibraryManagement.API.IServices;
+using Shared.DTO.AuthorDTOs;
+using BAL.IServices;
 using Microsoft.AspNetCore.Mvc;
 
-namespace LibrarayManagementWebApi.Controllers
+namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -34,7 +34,7 @@ namespace LibrarayManagementWebApi.Controllers
         }
 
         [HttpPost]
-        public IActionResult Add(CreateAuthorDTOs dto)
+        public IActionResult Add(CreateAuthorDTO dto)
         {
             _authorService.Add(dto);
 
@@ -42,7 +42,7 @@ namespace LibrarayManagementWebApi.Controllers
         }
 
         [HttpPut]
-        public IActionResult Update(UpdateAuthorDTOs dto)
+        public IActionResult Update(UpdateAuthorDTO dto)
         {
             _authorService.Update(dto);
 

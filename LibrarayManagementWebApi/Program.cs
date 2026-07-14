@@ -1,38 +1,44 @@
-using LibrarayManagementWebApi.Data;
-using LibrarayManagementWebApi.Interfaces;
-using LibrarayManagementWebApi.Interfaces.Generaic;
-using LibrarayManagementWebApi.Repositories;
+using DAL.Repositories;
+using BAL.IServices;
+using DAL.Data;
+using DAL.Interfaces;
+using DAL.Interfaces.Generaic; 
+
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-
-builder.Services.AddDbContext<LiraryManagementWebApiContext>(options =>
+builder.Services.AddDbContext<APPDbContext>(options =>
 {
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 
 
-builder.Services.AddScoped(
-    typeof(IGeneraicWriteRepository<>),typeof(GeneraicRepository<>));
 
-//Scrutor
+
+builder.Services.AddScoped(
+    typeof(IGeneraicWriteRepository<>), typeof(GeneraicRepository<>));
+
 
 builder.Services.Scan(scan => scan
-    .FromAssemblyOf<Program>()
-
+    
+    .FromAssemblies(typeof(IAuthorRepository).Assembly)
     .AddClasses(c => c.Where(t => t.Name.EndsWith("Repository")))
     .AsImplementedInterfaces()
     .WithScopedLifetime()
 
+
+    .FromAssemblies(typeof(IAuthorService).Assembly)
     .AddClasses(c => c.Where(t => t.Name.EndsWith("Service")))
-       .AsImplementedInterfaces()
+    .AsImplementedInterfaces()
     .WithScopedLifetime()
 );
+
+// Register your structural Patterns
 builder.Services.AddScoped<IRepositoryFactory, RepositoryFactory>();
-// Unit Of Work
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -40,8 +46,16 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-app.UseSwagger();
-app.UseSwaggerUI();
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+
+app.UseAuthorization();
 
 app.MapControllers();
 

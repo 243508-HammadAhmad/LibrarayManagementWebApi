@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="LibrarayManagementWebApi/API.csproj" />
+  <Project Path="LibraryManagement.BAL/BAL.csproj" Id="8f688100-3610-4bf3-ae88-5612e4c232bc" />
+  <Project Path="LibraryManagement.DAL/DAL.csproj" Id="0e5174ae-ea4b-48f5-8cff-7e624ffee0ad" />
+  <Project Path="LibraryManagement.Shared/Shared.csproj" Id="d6984e16-22d8-44ac-93b6-29a039d2882a" />
+</Solution>

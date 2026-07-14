@@ -1,8 +1,9 @@
-﻿using LibrarayManagementWebApi.DTOs.MemberDTOs;
-using LibraryManagement.API.IServices;
+﻿
+using Shared.DTO.MemberDTOs;
+using BAL.IServices;
 using Microsoft.AspNetCore.Mvc;
 
-namespace LibrarayManagementWebApi.Controllers
+namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
