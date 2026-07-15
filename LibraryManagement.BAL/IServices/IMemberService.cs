@@ -4,11 +4,11 @@ namespace BAL.IServices
 {
     public interface IMemberService
     {
-        IEnumerable<MemberDto> GetAll();
-        MemberDto? GetById(int id);
-        void Add(CreateMemberDTOs dto);
-        void Update(UpdateMemberDTOs dto);
-        void Delete(int id);
+        Task<IEnumerable<MemberDto>> GetAllAsync();
+        Task<MemberDto?> GetByIdAsync(int id);
+        Task Add(CreateMemberDTOs dto);
+        Task Update(UpdateMemberDTOs dto);
+        Task Delete(int id);
 
     }
 }

@@ -25,9 +25,9 @@ namespace DAL.Repositories
         {
             return _repositoryFactory.GetRepository<TRepository>();
         }
-        public void SaveChanges()
+        public async Task<int> SaveChangesAsync()
         {
-            _context.SaveChanges();
+            return await _context.SaveChangesAsync();
         }
     }
 }

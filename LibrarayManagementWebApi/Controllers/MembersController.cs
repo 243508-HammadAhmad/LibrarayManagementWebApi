@@ -17,15 +17,15 @@ namespace API.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAllAsync()
         {
-            return Ok(_memberService.GetAll());
+            return Ok(await _memberService.GetAllAsync());
         }
 
         [HttpGet("{id}")]
-        public IActionResult GetById(int id)
+        public async Task<IActionResult> GetByIdAsync(int id)
         {
-            var member = _memberService.GetById(id);
+            var member =await _memberService.GetByIdAsync(id);
 
             if (member == null)
                 return NotFound();
@@ -34,25 +34,25 @@ namespace API.Controllers
         }
 
         [HttpPost]
-        public IActionResult Add(CreateMemberDTOs dto)
+        public async Task<IActionResult> Add(CreateMemberDTOs dto)
         {
-            _memberService.Add(dto);
+           await _memberService.Add(dto);
 
             return Ok("Member Added Successfully.");
         }
 
         [HttpPut]
-        public IActionResult Update(UpdateMemberDTOs dto)
+        public async Task<IActionResult> Update(UpdateMemberDTOs dto)
         {
-            _memberService.Update(dto);
+           await _memberService.Update(dto);
 
             return Ok("Member Updated Successfully.");
         }
 
         [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            _memberService.Delete(id);
+            await _memberService.Delete(id);
 
             return Ok("Member Deleted Successfully.");
         }

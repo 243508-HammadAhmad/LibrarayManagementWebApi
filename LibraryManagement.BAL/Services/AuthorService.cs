@@ -16,17 +16,17 @@ namespace BAL.Services
             _unitOfWork = unitOfWork;
             _mapper = mappings;
         }
-        public IEnumerable<AuthorDto> GetAll()
+        public async Task<IEnumerable<AuthorDto>> GetAllAsync()
         {
-            var authors = _unitOfWork.Repository<IAuthorRepository>().GetAll();
+            var authors = await _unitOfWork.Repository<IAuthorRepository>().GetAllAsync();
 
             return _mapper.Map<IEnumerable<AuthorDto>>(authors);
         }
 
 
-        public AuthorDto? GetById(int id)
+        public async Task< AuthorDto?> GetByIdAsync(int id)
         {
-            var author = _unitOfWork.Repository<IAuthorRepository>().GetById(id);
+            var author = await _unitOfWork.Repository<IAuthorRepository>().GetByIdAsync(id);
 
             if (author == null)
                 return null;
@@ -34,37 +34,38 @@ namespace BAL.Services
             return _mapper.Map<AuthorDto>(author);
         }
 
-        public void Add(CreateAuthorDTO dto) {
+        public async  Task Add(CreateAuthorDTO dto) {
 
             Author author = _mapper.Map<Author>(dto);
-            _unitOfWork.Repository<IAuthorRepository>().Add(author);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.Repository<IAuthorRepository>().Add(author);
+           await _unitOfWork.SaveChangesAsync();
 
 
         }
 
-        public void Update(UpdateAuthorDTO dto)
-        {var author=_unitOfWork.Repository<IAuthorRepository>().GetById(dto.AuthorId);
+        public async Task Update(UpdateAuthorDTO dto)
+        {var author=await _unitOfWork.Repository<IAuthorRepository>().GetByIdAsync(dto.Id);
 
             _mapper.Map(dto, author);
+         
 
             _unitOfWork.Repository<IAuthorRepository>().Update(author);
-            _unitOfWork.SaveChanges();
-            
+            await _unitOfWork.SaveChangesAsync();
+
         }
 
-        public void Delete(int id)
+        public async Task Delete(int id)
         { 
 
-            var author = _unitOfWork.Repository<IAuthorRepository>().GetById(id);
+            var author =await _unitOfWork.Repository<IAuthorRepository>().GetByIdAsync(id);
             if(author == null)
            return; 
 
             
             _unitOfWork.Repository<IAuthorRepository>().Delete(author);
-            _unitOfWork.SaveChanges();
-            
-                            }
+            await _unitOfWork.SaveChangesAsync();
+
+        }
 
         }
 }

@@ -17,15 +17,15 @@ namespace API.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAllAsync()
         {
-            return Ok(_borrowRecordService.GetAll());
+            return Ok(await _borrowRecordService.GetAllAsync());
         }
 
         [HttpGet("{id}")]
-        public IActionResult GetById(int id)
+        public async Task<IActionResult>GetByIdAsync(int id)
         {
-            var record = _borrowRecordService.GetById(id);
+            var record =await _borrowRecordService.GetByIdAsync(id);
 
             if (record == null)
                 return NotFound();
@@ -34,9 +34,9 @@ namespace API.Controllers
         }
 
         [HttpPost]
-        public IActionResult Add(CreateBorrowBookDTOs dto)
+        public async Task<IActionResult> Add(CreateBorrowBookDTOs dto)
         {
-            _borrowRecordService.Add(dto);
+           await _borrowRecordService.Add(dto);
 
             return Ok("Borrow Record Added Successfully.");
         }
@@ -50,9 +50,9 @@ namespace API.Controllers
         }
 
         [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            _borrowRecordService.Delete(id);
+           await _borrowRecordService.Delete(id);
 
             return Ok("Borrow Record Deleted Successfully.");
         }

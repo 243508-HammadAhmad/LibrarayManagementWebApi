@@ -16,16 +16,16 @@ namespace BAL.Services
             _unitOfWork = unitOfWork;
         }
 
-        public IEnumerable<CategoryDto> GetAll()
+        public async Task<IEnumerable<CategoryDto>> GetAllAsync()
         {
-            var categories = _unitOfWork.Repository<ICategoryRepository>().GetAll();
+            var categories =await  _unitOfWork.Repository<ICategoryRepository>().GetAllAsync();
 
             return _mapper.Map<IEnumerable<CategoryDto>>(categories);
         }
 
-        public CategoryDto? GetById(int id)
+        public async Task<CategoryDto?> GetByIdAsync(int id)
         {
-            var category = _unitOfWork.Repository<ICategoryRepository>().GetById(id);
+            var category =await _unitOfWork.Repository<ICategoryRepository>().GetByIdAsync(id);
 
             if (category == null)
                 return null;
@@ -33,35 +33,35 @@ namespace BAL.Services
             return _mapper.Map<CategoryDto>(category);
         }
 
-        public void Add(CreateCategoryDTOs dto)
+        public async Task Add(CreateCategoryDTOs dto)
         {
             Category category=_mapper.Map<Category>(dto);
 
-            _unitOfWork.Repository<ICategoryRepository>().Add(category);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.Repository<ICategoryRepository>().Add(category);
+            await _unitOfWork.SaveChangesAsync();
         }
 
-        public void Update(UpdateCategoryDTOs dto)
+        public async Task Update(UpdateCategoryDTOs dto)
         {
-            var category = _unitOfWork.Repository<ICategoryRepository>().GetById(dto.CategoryId);
+            var category =await _unitOfWork.Repository<ICategoryRepository>().GetByIdAsync(dto.CategoryId);
             if (category == null)
                 return;
 
             _mapper.Map(dto, category);
 
             _unitOfWork.Repository<ICategoryRepository>().Update(category);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.SaveChangesAsync();
         }
 
-        public void Delete(int id)
+        public async Task Delete(int id)
         {
-            var category = _unitOfWork.Repository<ICategoryRepository>().GetById(id);
+            var category =await _unitOfWork.Repository<ICategoryRepository>().GetByIdAsync(id);
 
             if (category == null)
                 return;
 
             _unitOfWork.Repository<ICategoryRepository>().Delete(category);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.SaveChangesAsync();
         }
     }
 }

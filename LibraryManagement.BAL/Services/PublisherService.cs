@@ -16,17 +16,17 @@ namespace BAL.Services
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-        public IEnumerable<PublisherDto> GetAll()
+        public async Task<IEnumerable<PublisherDto>> GetAllAsync()
         {
-            var publishers = _unitOfWork.Repository<IPublisherRepository>().GetAll();
+            var publishers = await _unitOfWork.Repository<IPublisherRepository>().GetAllAsync();
 
             return _mapper.Map<IEnumerable<PublisherDto>>(publishers);
         }
 
 
-        public PublisherDto? GetById(int id)
+        public async Task<PublisherDto?> GetByIdAsync(int id)
         {
-            var publishers = _unitOfWork.Repository<IPublisherRepository>().GetById(id);
+            var publishers =await _unitOfWork.Repository<IPublisherRepository>().GetByIdAsync(id);
 
             if (publishers == null)
                 return null;
@@ -35,38 +35,38 @@ namespace BAL.Services
                  
                 }
 
-        public void Add(CreatePublisherDTOs dto)
+        public async Task Add(CreatePublisherDTOs dto)
         {
 
             Publisher publisher = _mapper.Map<Publisher>(dto);
 
-            _unitOfWork.Repository<IPublisherRepository>().Add(publisher);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.Repository<IPublisherRepository>().Add(publisher);
+            await _unitOfWork.SaveChangesAsync();
 
 
         }
 
-        public void Update(UpdatePublisherDTOs dto)
+        public async Task Update(UpdatePublisherDTOs dto)
         {
-            var publisher = _unitOfWork.Repository<IPublisherRepository>().GetById(dto.PublisherId);
+            var publisher =await _unitOfWork.Repository<IPublisherRepository>().GetByIdAsync(dto.PublisherId);
 
             _mapper.Map(dto, publisher);
 
             _unitOfWork.Repository<IPublisherRepository>().Update(publisher);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.SaveChangesAsync();
 
         }
 
-        public void Delete(int id)
+        public async Task Delete(int id)
         {
 
-            var publisher = _unitOfWork.Repository<IPublisherRepository>().GetById(id);
+            var publisher =await  _unitOfWork.Repository<IPublisherRepository>().GetByIdAsync(id);
             if (publisher == null)
                 return;
 
 
             _unitOfWork.Repository<IPublisherRepository>().Delete(publisher);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.SaveChangesAsync();
 
         }
 

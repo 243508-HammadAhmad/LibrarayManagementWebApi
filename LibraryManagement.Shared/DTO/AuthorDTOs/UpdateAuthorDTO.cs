@@ -1,11 +1,19 @@
-﻿namespace Shared.DTO.AuthorDTOs
+﻿using Shared.Validations;
+using System.ComponentModel.DataAnnotations;
+
+namespace Shared.DTO.AuthorDTOs
 {
     public class UpdateAuthorDTO
     {
-        public int AuthorId { get; set; }
-
-        public string Name { get; set; } = null!;
-
+        [RequiredFields]
+        public int Id { get; set; }
+        [RequiredFields]
+        [StringLength(30)]
+        [Only_Letters]
+        public string FullName { get; set; } = null!;
+        [RequiredFields]
+        [StringLength(25)]
+        [Only_Letters]
         public string? Country { get; set; }
 
     }

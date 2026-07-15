@@ -17,15 +17,15 @@ namespace API.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAllasync()
         {
-            return Ok(_authorService.GetAll());
+            return Ok(await _authorService.GetAllAsync());
         }
 
         [HttpGet("{id}")]
-        public IActionResult GetById(int id)
+        public async Task<IActionResult> GetByIdAsync(int id)
         {
-            var author = _authorService.GetById(id);
+            var author =await _authorService.GetByIdAsync(id);
 
             if (author == null)
                 return NotFound();
@@ -34,25 +34,25 @@ namespace API.Controllers
         }
 
         [HttpPost]
-        public IActionResult Add(CreateAuthorDTO dto)
+        public async Task< IActionResult> Add(CreateAuthorDTO dto)
         {
-            _authorService.Add(dto);
+            await _authorService.Add(dto);
 
             return Ok("Author Added Successfully.");
         }
 
         [HttpPut]
-        public IActionResult Update(UpdateAuthorDTO dto)
+        public async Task< IActionResult> Update(UpdateAuthorDTO dto)
         {
-            _authorService.Update(dto);
+            await _authorService.Update(dto);
 
             return Ok("Author Updated Successfully.");
         }
 
         [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
+        public async Task< IActionResult> Delete(int id)
         {
-            _authorService.Delete(id);
+            await _authorService.Delete(id);
 
             return Ok("Author Deleted Successfully.");
         }

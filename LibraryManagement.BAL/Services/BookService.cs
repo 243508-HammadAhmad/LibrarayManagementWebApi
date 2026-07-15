@@ -17,15 +17,15 @@ namespace BAL.Services
             _unitOfWork = unitOfWork;
         }
 
-        public IEnumerable<BookDto> GetAll()
+        public async Task<IEnumerable<BookDto>> GetAllAsync()
         {
-            var books = _unitOfWork.Repository<IBookRepository>().GetAll();
+            var books = await _unitOfWork.Repository<IBookRepository>().GetAllAsync();
 
             return _mapper.Map<IEnumerable<BookDto>>(books);
         }
-        public BookDto? GetById(int id)
+        public async Task<BookDto?> GetByIdAsync(int id)
         {
-            var book = _unitOfWork.Repository<IBookRepository>().GetById(id);
+            var book = await _unitOfWork.Repository<IBookRepository>().GetByIdAsync(id);
 
             if (book == null)
                 return null;
@@ -33,17 +33,17 @@ namespace BAL.Services
             return _mapper.Map<BookDto>(book);
         }
 
-        public void Add(CreateBookDTOs dto)
+        public async Task Add(CreateBookDTOs dto)
         {
             Book book = _mapper.Map<Book>(dto);
 
-            _unitOfWork.Repository<IBookRepository>().Add(book);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.Repository<IBookRepository>().Add(book);
+            await _unitOfWork.SaveChangesAsync();
         }
 
-        public void Update(UpdateBookDTOs dto)
+        public async Task Update(UpdateBookDTOs dto)
         {
-            var book = _unitOfWork.Repository<IBookRepository>().GetById(dto.BookId);
+            var book =await _unitOfWork.Repository<IBookRepository>().GetByIdAsync(dto.BookId);
 
             
             if (book == null)
@@ -52,18 +52,18 @@ namespace BAL.Services
             _mapper.Map(dto, book);
 
             _unitOfWork.Repository<IBookRepository>().Update(book);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.SaveChangesAsync();
         }
 
-        public void Delete(int id)
+        public async Task Delete(int id)
         {
-            var book = _unitOfWork.Repository<IBookRepository>().GetById(id);
+            var book = await _unitOfWork.Repository<IBookRepository>().GetByIdAsync(id);
 
             if (book == null)
                 return;
 
             _unitOfWork.Repository<IBookRepository>().Delete(book);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.SaveChangesAsync();
         }
     }
 }

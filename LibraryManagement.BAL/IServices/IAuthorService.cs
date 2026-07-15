@@ -4,11 +4,11 @@ namespace BAL.IServices
 {
     public interface IAuthorService
     {
-        IEnumerable<AuthorDto> GetAll();
-        AuthorDto? GetById(int id);
-        void Add(CreateAuthorDTO dto);
-        void Update(UpdateAuthorDTO dto);
-        void Delete(int id);
+        Task<IEnumerable<AuthorDto>> GetAllAsync();
+        Task<AuthorDto?> GetByIdAsync(int id);
+        Task Add(CreateAuthorDTO dto);
+        Task Update(UpdateAuthorDTO dto);
+        Task Delete(int id);
 
     }
 }

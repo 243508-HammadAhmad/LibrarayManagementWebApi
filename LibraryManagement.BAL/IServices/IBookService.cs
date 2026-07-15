@@ -4,11 +4,11 @@ namespace BAL.IServices
 {
     public interface IBookService
     {
-        IEnumerable<BookDto> GetAll();
-        BookDto? GetById(int id);
-        void Add(CreateBookDTOs dto);
-        void Update(UpdateBookDTOs dto);
-        void Delete(int id);
+        Task<IEnumerable<BookDto>> GetAllAsync();
+        Task<BookDto?> GetByIdAsync(int id);
+        Task Add(CreateBookDTOs dto);
+        Task Update(UpdateBookDTOs dto);
+        Task Delete(int id);
 
     }
 }

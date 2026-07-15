@@ -1,34 +1,35 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using DAL.Interfaces.Generaic;
 using DAL.Data;
+using DAL.Interfaces;
 
 
 namespace DAL.Repositories
 {
     public class GeneraicRepository<T> : IGeneraicWriteRepository<T> where T : class
     {
-        protected readonly APPDbContext _context;
+        protected readonly IAppDbContext _context;
         protected readonly DbSet<T> _dbSet;
 
-        public GeneraicRepository(APPDbContext context)
+        public GeneraicRepository(IAppDbContext context)
         {
             _context = context;
             _dbSet = _context.GetDbSet<T>();
         }
 
-        public IEnumerable<T> GetAll()
+        public async Task<IEnumerable<T>> GetAllAsync()
         {
-            return _dbSet.ToList();
+            return await _dbSet.ToListAsync();
         }
 
-        public T? GetById(int id)
+        public async Task  <T?> GetByIdAsync(int id)
         {
-            return _dbSet.Find(id);
+            return await  _dbSet.FindAsync(id);
         }
 
-        public void Add(T entity)
+        public async Task Add(T entity)
         {
-            _dbSet.Add(entity);
+            await _dbSet.AddAsync(entity);
         }
 
         public void Update(T entity)

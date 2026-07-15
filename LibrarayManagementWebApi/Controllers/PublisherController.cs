@@ -17,15 +17,15 @@ namespace API.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAllAsync()
         {
-            return Ok(_publisherservice.GetAll());
+            return Ok(await _publisherservice.GetAllAsync());
         }
 
         [HttpGet("{id}")]
-        public IActionResult GetById(int id)
+        public async Task<IActionResult> GetByIdAsync(int id)
         {
-            var publish = _publisherservice.GetById(id);
+            var publish =await _publisherservice.GetByIdAsync(id);
 
             if (publish == null)
                 return NotFound();
@@ -34,25 +34,25 @@ namespace API.Controllers
         }
 
         [HttpPost]
-        public IActionResult Add(CreatePublisherDTOs dto)
+        public async Task<IActionResult> Add(CreatePublisherDTOs dto)
         {
-            _publisherservice.Add(dto);
+            await _publisherservice.Add(dto);
 
             return Ok("Publisher Added Successfully.");
         }
 
         [HttpPut]
-        public IActionResult Update(UpdatePublisherDTOs dto)
+        public async Task<IActionResult> Update(UpdatePublisherDTOs dto)
         {
-            _publisherservice.Update(dto);
+           await _publisherservice.Update(dto);
 
             return Ok("Publisher Updated Successfully.");
         }
 
         [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            _publisherservice.Delete(id);
+           await _publisherservice.Delete(id);
 
             return Ok("Publisher Deleted Successfully.");
         }

@@ -18,16 +18,16 @@ namespace BAL.Services
             _unitOfWork = unitOfWork;
         }
 
-        public IEnumerable<MemberDto> GetAll()
+        public async Task<IEnumerable<MemberDto>> GetAllAsync()
         {
-            var members = _unitOfWork.Repository<IMemberRepository>().GetAll();
+            var members =await _unitOfWork.Repository<IMemberRepository>().GetAllAsync();
 
             return _mapper.Map<IEnumerable<MemberDto>>(members);
         }
 
-        public MemberDto? GetById(int id)
+        public async Task<MemberDto?> GetByIdAsync(int id)
         {
-            var member = _unitOfWork.Repository<IMemberRepository>().GetById(id);
+            var member =await _unitOfWork.Repository<IMemberRepository>().GetByIdAsync(id);
 
             if (member == null)
                 return null;
@@ -35,17 +35,17 @@ namespace BAL.Services
             return _mapper.Map<MemberDto>(member);
         }
 
-        public void Add(CreateMemberDTOs dto)
+        public async Task Add(CreateMemberDTOs dto)
         {
            Member member= _mapper.Map<Member>(dto);
 
-            _unitOfWork.Repository<IMemberRepository>().Add(member);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.Repository<IMemberRepository>().Add(member);
+            await _unitOfWork.SaveChangesAsync();
         }
 
-        public void Update(UpdateMemberDTOs dto)
+        public async Task Update(UpdateMemberDTOs dto)
         {
-            var member = _unitOfWork.Repository<IMemberRepository>().GetById(dto.MemberId);
+            var member =await _unitOfWork.Repository<IMemberRepository>().GetByIdAsync(dto.MemberId);
 
            
             if (member == null)
@@ -53,18 +53,18 @@ namespace BAL.Services
 
             _mapper.Map(dto, member);
             _unitOfWork.Repository<IMemberRepository>().Update(member);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.SaveChangesAsync();
         }
 
-        public void Delete(int id)
+        public async Task Delete(int id)
         {
-            var member = _unitOfWork.Repository<IMemberRepository>().GetById(id);
+            var member =await _unitOfWork.Repository<IMemberRepository>().GetByIdAsync(id);
 
             if (member == null)
                 return;
 
             _unitOfWork.Repository<IMemberRepository>().Delete(member);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.SaveChangesAsync();
         }
     }
 }

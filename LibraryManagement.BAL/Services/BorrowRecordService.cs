@@ -16,16 +16,16 @@ namespace BAL.Services
             _unitOfWork = unitOfWork;
         }
 
-        public IEnumerable<BorrowBook> GetAll()
+        public async Task<IEnumerable<BorrowBook>> GetAllAsync()
         {
-            var records = _unitOfWork.Repository<IBorrowRecordRepository>().GetAll();
+            var records = await _unitOfWork.Repository<IBorrowRecordRepository>().GetAllAsync();
 
             return _mapper.Map<IEnumerable<BorrowBook>>(records);
         }
 
-        public BorrowBook? GetById(int id)
+        public async Task<BorrowBook?> GetByIdAsync(int id)
         {
-            var record = _unitOfWork.Repository<IBorrowRecordRepository>().GetById(id);
+            var record = await _unitOfWork.Repository<IBorrowRecordRepository>().GetByIdAsync(id);
 
             if (record == null)
                 return null;
@@ -33,35 +33,35 @@ namespace BAL.Services
             return _mapper.Map<BorrowBook>(record);
         }
 
-        public void Add(CreateBorrowBookDTOs dto)
+        public async Task Add(CreateBorrowBookDTOs dto)
         {
             BorrowRecord record=_mapper.Map<BorrowRecord>(dto);
 
-            _unitOfWork.Repository<IBorrowRecordRepository>().Add(record);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.Repository<IBorrowRecordRepository>().Add(record);
+            await _unitOfWork.SaveChangesAsync();
         }
 
-        public void Update(UpdateBorrowBookDTOs dto)
+        public async Task Update(UpdateBorrowBookDTOs dto)
         {
-            var record = _unitOfWork.Repository<IBorrowRecordRepository>().GetById(dto.BorrowRecordId);
+            var record =await _unitOfWork.Repository<IBorrowRecordRepository>().GetByIdAsync(dto.BorrowRecordId);
 
             if (record == null)
                 return;
             _mapper.Map(dto, record);
 
             _unitOfWork.Repository<IBorrowRecordRepository>().Update(record);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.SaveChangesAsync();
         }
 
-        public void Delete(int id)
+        public async Task Delete(int id)
         {
-            var record = _unitOfWork.Repository<IBorrowRecordRepository>()  .GetById(id);
+            var record =await _unitOfWork.Repository<IBorrowRecordRepository>()  .GetByIdAsync(id);
 
             if (record == null)
                 return;
 
             _unitOfWork.Repository<IBorrowRecordRepository>().Delete(record);
-            _unitOfWork.SaveChanges();
+            await _unitOfWork.SaveChangesAsync();
         }
     }
 }

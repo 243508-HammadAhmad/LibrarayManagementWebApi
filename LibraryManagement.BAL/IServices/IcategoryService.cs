@@ -7,11 +7,11 @@ namespace BAL.IServices
 {
     public interface IcategoryService
     {
-        IEnumerable<CategoryDto> GetAll();
-        CategoryDto? GetById(int id);
-        void Add(CreateCategoryDTOs dto);
-        void Update(UpdateCategoryDTOs dto);
-        void Delete(int id);
+        Task<IEnumerable<CategoryDto>> GetAllAsync();
+        Task <CategoryDto?> GetByIdAsync(int id);
+        Task Add(CreateCategoryDTOs dto);
+        Task Update(UpdateCategoryDTOs dto);
+        Task Delete(int id);
 
     }
 }

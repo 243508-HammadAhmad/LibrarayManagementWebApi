@@ -16,15 +16,15 @@ namespace API.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAllAsync()
         {
-            return Ok(_categoryService.GetAll());
+            return Ok(await _categoryService.GetAllAsync());
         }
 
         [HttpGet("{id}")]
-        public IActionResult GetById(int id)
+        public async Task<IActionResult> GetByIdAsync(int id)
         {
-            var category = _categoryService.GetById(id);
+            var category =await _categoryService.GetByIdAsync(id);
 
             if (category == null)
                 return NotFound();
@@ -33,25 +33,25 @@ namespace API.Controllers
         }
 
         [HttpPost]
-        public IActionResult Add(CreateCategoryDTOs dto)
+        public async Task<IActionResult> Add(CreateCategoryDTOs dto)
         {
-            _categoryService.Add(dto);
+           await _categoryService.Add(dto);
 
             return Ok("Category Added Successfully.");
         }
 
         [HttpPut]
-        public IActionResult Update(UpdateCategoryDTOs dto)
+        public async Task<IActionResult> Update(UpdateCategoryDTOs dto)
         {
-            _categoryService.Update(dto);
+           await _categoryService.Update(dto);
 
             return Ok("Category Updated Successfully.");
         }
 
         [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            _categoryService.Delete(id);
+           await _categoryService.Delete(id);
 
             return Ok("Category Deleted Successfully.");
         }
