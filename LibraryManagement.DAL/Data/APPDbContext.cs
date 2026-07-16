@@ -1,9 +1,11 @@
 ﻿using DAL.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using DAL.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace DAL.Data
 {
-    public partial class APPDbContext : DbContext, IAppDbContext
+    public partial class APPDbContext : IdentityDbContext<ApplicationUser>,IAppDbContext
     {
         public APPDbContext()
         {
@@ -21,7 +23,8 @@ namespace DAL.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            
+            base.OnModelCreating(modelBuilder);
+
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(APPDbContext).Assembly);
 
             OnModelCreatingPartial(modelBuilder);

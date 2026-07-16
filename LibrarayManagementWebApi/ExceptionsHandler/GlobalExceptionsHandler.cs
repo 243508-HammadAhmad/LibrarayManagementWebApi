@@ -25,12 +25,11 @@ namespace API.ExceptionsHandler
 
                 BadRequestException => StatusCodes.Status400BadRequest,
 
-                ConflictException => StatusCodes.Status409Conflict,
-
-                _ => StatusCodes.Status500InternalServerError
+                        ConflictException => StatusCodes.Status409Conflict,
+                            _ => StatusCodes.Status500InternalServerError
             };
 
-            // Set Response
+           
             httpContext.Response.StatusCode = statusCode;
             httpContext.Response.ContentType = "application/json";
 
@@ -39,8 +38,8 @@ namespace API.ExceptionsHandler
             {
                 Success = false,
                 StatusCode = statusCode,
-                Message = exception is NotFoundException
-           || exception is BadRequestException
+               Message = exception is NotFoundException
+                    || exception is BadRequestException
            || exception is ConflictException
         ? exception.Message
         : "An unexpected error occurred."
