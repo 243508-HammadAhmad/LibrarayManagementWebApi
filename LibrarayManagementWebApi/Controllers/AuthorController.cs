@@ -1,7 +1,8 @@
 ﻿
-using Shared.DTO.AuthorDTOs;
+using BAL.Exceptions;
 using BAL.IServices;
 using Microsoft.AspNetCore.Mvc;
+using Shared.DTO.AuthorDTOs;
 
 namespace API.Controllers
 {
@@ -26,9 +27,10 @@ namespace API.Controllers
         public async Task<IActionResult> GetByIdAsync(int id)
         {
             var author =await _authorService.GetByIdAsync(id);
+         
 
             if (author == null)
-                return NotFound();
+                throw new NotFoundException("Author not found.");
 
             return Ok(author);
         }

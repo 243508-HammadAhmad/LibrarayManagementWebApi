@@ -1,3 +1,4 @@
+using API.ExceptionsHandler;
 using BAL.IServices;
 using BAL.Mappings;
 using DAL.Data;
@@ -39,7 +40,8 @@ builder.Services.AddAutoMapper(typeof(AuthorProfile));
 // Register your structural Patterns
 builder.Services.AddScoped<IRepositoryFactory, RepositoryFactory>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-
+builder.Services.AddExceptionHandler<GlobalExceptionsHandler>();
+builder.Services.AddProblemDetails();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -50,10 +52,11 @@ var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
+    
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
+app.UseExceptionHandler();
 app.UseHttpsRedirection();
 
 app.UseAuthorization();

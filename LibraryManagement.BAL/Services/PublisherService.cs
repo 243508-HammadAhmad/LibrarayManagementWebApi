@@ -1,9 +1,10 @@
-﻿using Shared.DTO.PublisherDTOs;
-using DAL.Models;
-using DAL.Interfaces;
+﻿using AutoMapper;
+using BAL.Exceptions;
 using BAL.IServices;
 using BAL.Mappings;
-using AutoMapper;
+using DAL.Interfaces;
+using DAL.Models;
+using Shared.DTO.PublisherDTOs;
 
 namespace BAL.Services
 {
@@ -29,7 +30,7 @@ namespace BAL.Services
             var publishers =await _unitOfWork.Repository<IPublisherRepository>().GetByIdAsync(id);
 
             if (publishers == null)
-                return null;
+                throw new NotFoundException("Not Found");
 
             return _mapper.Map<PublisherDto>(publishers);
                  
@@ -49,7 +50,8 @@ namespace BAL.Services
         public async Task Update(UpdatePublisherDTOs dto)
         {
             var publisher =await _unitOfWork.Repository<IPublisherRepository>().GetByIdAsync(dto.PublisherId);
-
+            if(publisher == null)
+                throw new NotFoundException("Not Found");
             _mapper.Map(dto, publisher);
 
             _unitOfWork.Repository<IPublisherRepository>().Update(publisher);
@@ -62,7 +64,7 @@ namespace BAL.Services
 
             var publisher =await  _unitOfWork.Repository<IPublisherRepository>().GetByIdAsync(id);
             if (publisher == null)
-                return;
+                throw new NotFoundException("Not Found");
 
 
             _unitOfWork.Repository<IPublisherRepository>().Delete(publisher);

@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using BAL.Exceptions;
 using BAL.IServices;
 using DAL.Interfaces;
 using DAL.Models;
@@ -28,7 +29,7 @@ namespace BAL.Services
             var record = await _unitOfWork.Repository<IBorrowRecordRepository>().GetByIdAsync(id);
 
             if (record == null)
-                return null;
+                throw new NotFoundException("Not Found");
 
             return _mapper.Map<BorrowBook>(record);
         }
@@ -46,7 +47,7 @@ namespace BAL.Services
             var record =await _unitOfWork.Repository<IBorrowRecordRepository>().GetByIdAsync(dto.BorrowRecordId);
 
             if (record == null)
-                return;
+                throw new NotFoundException("Not Found");
             _mapper.Map(dto, record);
 
             _unitOfWork.Repository<IBorrowRecordRepository>().Update(record);
@@ -58,7 +59,7 @@ namespace BAL.Services
             var record =await _unitOfWork.Repository<IBorrowRecordRepository>()  .GetByIdAsync(id);
 
             if (record == null)
-                return;
+                throw new NotFoundException("Not Found");
 
             _unitOfWork.Repository<IBorrowRecordRepository>().Delete(record);
             await _unitOfWork.SaveChangesAsync();

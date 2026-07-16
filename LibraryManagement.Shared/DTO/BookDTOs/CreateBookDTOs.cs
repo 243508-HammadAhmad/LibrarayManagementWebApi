@@ -8,23 +8,28 @@ namespace Shared.DTO.BookDTOs;
 
     [RequiredFields]
     [StringLength(20)]
-      public string Title { get; set; } = null!;
+    public string Title { get; set; } = null!;
+
     [RequiredFields]
     public string? Isbn { get; set; }
 
     [RequiredFields]
     [Positive_No]
-        public decimal Price { get; set; }
-        [Required]
-        public int? PublishedYear { get; set; }
+    public decimal Price { get; set; }
+
+    [Required]
+    [OnlyDigits]
+     public int? PublishedYear { get; set; }
     [RequiredFields]
     [Positive_No]
     public int Stock { get; set; }
     [RequiredFields]
+    [OnlyDigits]
     public int AuthorId { get; set; }
     [RequiredFields]
+    [OnlyDigits]
     public int CategoryId { get; set; }
-        [RequiredFields]
+     [RequiredFields]
     public int PublisherId { get; set; }
     }
 

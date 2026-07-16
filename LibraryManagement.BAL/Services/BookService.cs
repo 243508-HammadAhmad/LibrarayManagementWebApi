@@ -1,8 +1,9 @@
-﻿using Shared.DTO.BookDTOs;
-using DAL.Models;
-using DAL.Interfaces;
+﻿using AutoMapper;
+using BAL.Exceptions;
 using BAL.IServices;
-using AutoMapper;
+using DAL.Interfaces;
+using DAL.Models;
+using Shared.DTO.BookDTOs;
 
 namespace BAL.Services
 {
@@ -28,8 +29,7 @@ namespace BAL.Services
             var book = await _unitOfWork.Repository<IBookRepository>().GetByIdAsync(id);
 
             if (book == null)
-                return null;
-
+                throw new NotFoundException("Not Found");
             return _mapper.Map<BookDto>(book);
         }
 
@@ -47,7 +47,7 @@ namespace BAL.Services
 
             
             if (book == null)
-                return;
+                throw new NotFoundException("Not Found");
 
             _mapper.Map(dto, book);
 
@@ -60,7 +60,7 @@ namespace BAL.Services
             var book = await _unitOfWork.Repository<IBookRepository>().GetByIdAsync(id);
 
             if (book == null)
-                return;
+                throw new NotFoundException("Not Found");
 
             _unitOfWork.Repository<IBookRepository>().Delete(book);
             await _unitOfWork.SaveChangesAsync();

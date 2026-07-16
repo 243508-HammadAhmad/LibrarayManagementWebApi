@@ -3,6 +3,7 @@ using DAL.Models;
 using DAL.Interfaces;
 using BAL.IServices;
 using AutoMapper;
+using BAL.Exceptions;
 
 namespace BAL.Services
 {
@@ -28,13 +29,21 @@ namespace BAL.Services
             var category =await _unitOfWork.Repository<ICategoryRepository>().GetByIdAsync(id);
 
             if (category == null)
-                return null;
+                throw new NotFoundException("Not Found");
 
             return _mapper.Map<CategoryDto>(category);
         }
 
         public async Task Add(CreateCategoryDTOs dto)
         {
+            var categories = await _unitOfWork.Repository<ICategoryRepository>().GetAllAsync();
+
+            var exists = categories.Any(c => c.CategoryName.Equals(dto.CategoryName, StringComparison.OrdinalIgnoreCase));
+
+            if (exists)
+            {
+                throw new ConflictException($"The category '{dto.CategoryName}' already exists.");
+            }
             Category category=_mapper.Map<Category>(dto);
 
             await _unitOfWork.Repository<ICategoryRepository>().Add(category);
@@ -45,7 +54,7 @@ namespace BAL.Services
         {
             var category =await _unitOfWork.Repository<ICategoryRepository>().GetByIdAsync(dto.CategoryId);
             if (category == null)
-                return;
+                throw new NotFoundException("Not Found");
 
             _mapper.Map(dto, category);
 
@@ -58,7 +67,7 @@ namespace BAL.Services
             var category =await _unitOfWork.Repository<ICategoryRepository>().GetByIdAsync(id);
 
             if (category == null)
-                return;
+                throw new NotFoundException("Not Found");
 
             _unitOfWork.Repository<ICategoryRepository>().Delete(category);
             await _unitOfWork.SaveChangesAsync();

@@ -1,10 +1,11 @@
-﻿using Shared.DTO.MemberDTOs;
-using DAL.Models;
-using DAL.Interfaces;
+﻿using AutoMapper;
+using BAL.Exceptions;
 using BAL.IServices;
-using System.Runtime.CompilerServices;
 using BAL.Mappings;
-using AutoMapper;
+using DAL.Interfaces;
+using DAL.Models;
+using Shared.DTO.MemberDTOs;
+using System.Runtime.CompilerServices;
 
 namespace BAL.Services
 {
@@ -30,7 +31,7 @@ namespace BAL.Services
             var member =await _unitOfWork.Repository<IMemberRepository>().GetByIdAsync(id);
 
             if (member == null)
-                return null;
+                throw new NotFoundException("Not Found");
 
             return _mapper.Map<MemberDto>(member);
         }
@@ -49,8 +50,7 @@ namespace BAL.Services
 
            
             if (member == null)
-                return;
-
+                throw new NotFoundException("Not Found");
             _mapper.Map(dto, member);
             _unitOfWork.Repository<IMemberRepository>().Update(member);
             await _unitOfWork.SaveChangesAsync();
@@ -61,7 +61,7 @@ namespace BAL.Services
             var member =await _unitOfWork.Repository<IMemberRepository>().GetByIdAsync(id);
 
             if (member == null)
-                return;
+                throw new NotFoundException("Not Found");
 
             _unitOfWork.Repository<IMemberRepository>().Delete(member);
             await _unitOfWork.SaveChangesAsync();

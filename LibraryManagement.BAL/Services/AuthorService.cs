@@ -4,6 +4,7 @@ using BAL.Mappings;
 using DAL.Interfaces;
 using DAL.Models;
 using Shared.DTO.AuthorDTOs;
+using BAL.Exceptions;
 
 namespace BAL.Services
 {
@@ -29,13 +30,13 @@ namespace BAL.Services
             var author = await _unitOfWork.Repository<IAuthorRepository>().GetByIdAsync(id);
 
             if (author == null)
-                return null;
+                throw new NotFoundException("Author Not found");
 
             return _mapper.Map<AuthorDto>(author);
         }
 
         public async  Task Add(CreateAuthorDTO dto) {
-
+           
             Author author = _mapper.Map<Author>(dto);
             await _unitOfWork.Repository<IAuthorRepository>().Add(author);
            await _unitOfWork.SaveChangesAsync();
@@ -45,6 +46,10 @@ namespace BAL.Services
 
         public async Task Update(UpdateAuthorDTO dto)
         {var author=await _unitOfWork.Repository<IAuthorRepository>().GetByIdAsync(dto.Id);
+            if(author == null)
+            {
+                throw new NotFoundException("Not found");
+            }
 
             _mapper.Map(dto, author);
          
@@ -58,8 +63,8 @@ namespace BAL.Services
         { 
 
             var author =await _unitOfWork.Repository<IAuthorRepository>().GetByIdAsync(id);
-            if(author == null)
-           return; 
+            if (author == null)
+                throw new NotFoundException("Not Exists");
 
             
             _unitOfWork.Repository<IAuthorRepository>().Delete(author);
