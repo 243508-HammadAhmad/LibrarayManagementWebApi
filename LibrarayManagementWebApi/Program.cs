@@ -1,9 +1,9 @@
+using DAL.Data;
 using API.ExceptionsHandler;
 using BAL.IServices;
 using BAL.Mappings;
-using DAL.Data;
 using DAL.Interfaces;
-using DAL.Interfaces.Generaic; 
+using DAL.Interfaces.Generaic;
 using DAL.Repositories;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,20 +14,19 @@ builder.Services.AddDbContext<APPDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection"));
 });
+
 builder.Services.AddScoped<IAppDbContext>(provider =>
     provider.GetRequiredService<APPDbContext>());
 
 builder.Services.AddScoped(
     typeof(IGeneraicWriteRepository<>), typeof(GeneraicRepository<>));
 
-
 builder.Services.Scan(scan => scan
-    
+
     .FromAssemblies(typeof(IAuthorRepository).Assembly)
     .AddClasses(c => c.Where(t => t.Name.EndsWith("Repository")))
     .AsImplementedInterfaces()
     .WithScopedLifetime()
-
 
     .FromAssemblies(typeof(IAuthorService).Assembly)
     .AddClasses(c => c.Where(t => t.Name.EndsWith("Service")))
@@ -49,10 +48,8 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-
 if (app.Environment.IsDevelopment())
 {
-    
     app.UseSwagger();
     app.UseSwaggerUI();
 }

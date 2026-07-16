@@ -4,7 +4,7 @@ using BAL.IServices;
 using BAL.Mappings;
 using DAL.Interfaces;
 using DAL.Models;
-using Shared.DTO.PublisherDTOs;
+using Shared.DTO.CategoryDTOs.PublisherDTOs;
 
 namespace BAL.Services
 {

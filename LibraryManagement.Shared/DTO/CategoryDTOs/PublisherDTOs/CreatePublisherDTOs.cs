@@ -2,7 +2,7 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-namespace Shared.DTO.PublisherDTOs
+namespace Shared.DTO.CategoryDTOs.PublisherDTOs
 {
     public class CreatePublisherDTOs
     {

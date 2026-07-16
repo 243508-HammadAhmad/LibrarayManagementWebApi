@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
-using Shared.DTO.PublisherDTOs;
 using DAL.Models;
+using Shared.DTO.CategoryDTOs.PublisherDTOs;
 namespace BAL.Mappings
 {
     public class PublisherProfile:Profile

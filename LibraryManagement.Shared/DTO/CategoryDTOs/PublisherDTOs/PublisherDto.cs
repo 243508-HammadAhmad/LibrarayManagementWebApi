@@ -1,4 +1,4 @@
-﻿namespace Shared.DTO.PublisherDTOs
+﻿namespace Shared.DTO.CategoryDTOs.PublisherDTOs
 {
     public class PublisherDto
     {

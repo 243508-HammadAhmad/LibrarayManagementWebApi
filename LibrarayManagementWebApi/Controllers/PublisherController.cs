@@ -1,7 +1,6 @@
-﻿
-using Shared.DTO.PublisherDTOs;
-using BAL.IServices;
+﻿using BAL.IServices;
 using Microsoft.AspNetCore.Mvc;
+using Shared.DTO.CategoryDTOs.PublisherDTOs;
 
 namespace API.Controllers
 {

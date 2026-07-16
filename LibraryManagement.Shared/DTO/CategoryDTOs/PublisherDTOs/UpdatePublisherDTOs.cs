@@ -1,6 +1,6 @@
 ﻿using Shared.Validations;
 using System.ComponentModel.DataAnnotations;
-namespace Shared.DTO.PublisherDTOs
+namespace Shared.DTO.CategoryDTOs.PublisherDTOs
 {
     public class UpdatePublisherDTOs
     {

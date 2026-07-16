@@ -1,4 +1,4 @@
-﻿using Shared.DTO.PublisherDTOs;
+﻿using Shared.DTO.CategoryDTOs.PublisherDTOs;
 
 namespace BAL.IServices
 {

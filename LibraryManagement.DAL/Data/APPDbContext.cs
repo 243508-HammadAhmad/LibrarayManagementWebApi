@@ -21,7 +21,6 @@ namespace DAL.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(APPDbContext).Assembly);
 
             OnModelCreatingPartial(modelBuilder);
