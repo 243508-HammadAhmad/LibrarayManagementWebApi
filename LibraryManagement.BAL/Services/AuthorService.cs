@@ -5,6 +5,7 @@ using DAL.Interfaces;
 using DAL.Models;
 using Shared.DTO.AuthorDTOs;
 using BAL.Exceptions;
+using Microsoft.Extensions.Logging;
 
 namespace BAL.Services
 {
@@ -12,14 +13,18 @@ namespace BAL.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        public AuthorService(IUnitOfWork unitOfWork,IMapper mappings)
+        private readonly ILogger<AuthorService> _logger;
+        public AuthorService(IUnitOfWork unitOfWork,IMapper mappings,ILogger<AuthorService> logger)
         {
             _unitOfWork = unitOfWork;
             _mapper = mappings;
+            _logger = logger;
         }
         public async Task<IEnumerable<AuthorDto>> GetAllAsync()
         {
+            _logger.LogInformation("Fetching All Books");
             var authors = await _unitOfWork.Repository<IAuthorRepository>().GetAllAsync();
+            _logger.LogInformation("Fetched books "+ authors.Count());
 
             return _mapper.Map<IEnumerable<AuthorDto>>(authors);
         }

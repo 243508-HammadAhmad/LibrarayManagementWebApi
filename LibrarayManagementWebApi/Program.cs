@@ -1,4 +1,5 @@
 using API.ExceptionsHandler;
+using API.Middleware;
 using BAL.IServices;
 using BAL.Mappings;
 using DAL.Data;
@@ -6,8 +7,14 @@ using DAL.Interfaces;
 using DAL.Interfaces.Generaic; 
 using DAL.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog((context, configuration) =>
+{
+    configuration.ReadFrom.Configuration(context.Configuration);
+});
 
 builder.Services.AddDbContext<APPDbContext>(options =>
 {
@@ -47,6 +54,8 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+
+
 var app = builder.Build();
 
 
@@ -56,7 +65,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
 app.UseExceptionHandler();
+app.UseMiddleware<LoggingMiddleware>();
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
