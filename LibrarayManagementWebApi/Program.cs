@@ -47,8 +47,8 @@ builder.Services.AddAutoMapper(typeof(AuthorProfile));
 // Register your structural Patterns
 builder.Services.AddScoped<IRepositoryFactory, RepositoryFactory>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-builder.Services.AddExceptionHandler<GlobalExceptionsHandler>();
-builder.Services.AddProblemDetails();
+//builder.Services.AddExceptionHandler<GlobalExceptionsHandler>();
+//builder.Services.AddProblemDetails();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -66,12 +66,14 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseExceptionHandler();
+//app.UseExceptionHandler();
+app.UseMiddleware<ExceptionMiddleware>();
+
 app.UseMiddleware<LoggingMiddleware>();
+
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
 app.MapControllers();
-
 app.Run();

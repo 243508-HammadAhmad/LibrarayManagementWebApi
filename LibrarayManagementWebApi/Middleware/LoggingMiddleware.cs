@@ -15,19 +15,20 @@ namespace API.Middleware
             _logger = logger;
         }
 
+
         public async Task InvokeAsync(HttpContext context)
         {
             var stopwatch = Stopwatch.StartNew();
-
+            // incomin request
             _logger.LogInformation(
-                "Incoming Request: {Method} {Path}",
-                context.Request.Method,
+        "Incoming Request: {Method} {Path}",
+       context.Request.Method,//return us method like get,post
                 context.Request.Path);
 
             await _next(context);
 
             stopwatch.Stop();
-
+            //outgoing request information
             _logger.LogInformation(
                 "Outgoing Response: {StatusCode} completed in {ElapsedMilliseconds} ms",
                 context.Response.StatusCode,
