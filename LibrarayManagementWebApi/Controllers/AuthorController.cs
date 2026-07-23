@@ -1,12 +1,14 @@
 ﻿
 using BAL.Exceptions;
 using BAL.IServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Shared.DTO.AuthorDTOs;
 using Shared.Results;
 
 namespace API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class AuthorController : ControllerBase
@@ -17,6 +19,7 @@ namespace API.Controllers
         {
             _authorService = authorService;
         }
+       
 
         [HttpGet]
         public async Task<IActionResult> GetAllasync()

@@ -14,6 +14,7 @@ namespace DAL.Data
         {
         }
 
+        // Your dynamic repository data retriever hook
         public DbSet<T> GetDbSet<T>() where T : class
         {
             return Set<T>();
@@ -21,7 +22,9 @@ namespace DAL.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
             
+            // This safely loads your UserConfiguration and all other configurations automatically
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(APPDbContext).Assembly);
 
             OnModelCreatingPartial(modelBuilder);
