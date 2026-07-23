@@ -1,4 +1,5 @@
 ﻿using BAL.Exceptions;
+using Serilog;
 using Shared.Responses;
 using System.Net;
 using System.Text.Json;
@@ -21,13 +22,12 @@ namespace API.Middleware
         public async Task InvokeAsync(HttpContext context)
         {
             try
-            {
-           
-                await _next(context);
+            { await _next(context);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "An unhandled exception occurred.");
+                Log.ForContext("LogType", "Error")
+    .Error(ex, "An unhandled exception occurred.");
 
                 HttpStatusCode statusCode = HttpStatusCode.InternalServerError;
 

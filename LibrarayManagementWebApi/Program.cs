@@ -11,9 +11,29 @@ using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Host.UseSerilog((context, configuration) =>
+
+
+builder.Host.UseSerilog((context, services, logger) =>
 {
-    configuration.ReadFrom.Configuration(context.Configuration);
+    logger
+        .MinimumLevel.Information()
+        .Enrich.FromLogContext()
+
+      
+        .WriteTo.Logger(l => l
+            .Filter.ByExcluding("LogType = 'Error'")
+            .WriteTo.File(
+                "Logs/Information/information-.txt",
+                rollingInterval: RollingInterval.Day))
+
+      
+        .WriteTo.Logger(l => l
+            .Filter.ByIncludingOnly("LogType = 'Error'")
+            .WriteTo.File(
+                "Logs/Errors/error-.txt",
+                rollingInterval: RollingInterval.Day))
+
+        .WriteTo.Console();
 });
 
 builder.Services.AddDbContext<APPDbContext>(options =>

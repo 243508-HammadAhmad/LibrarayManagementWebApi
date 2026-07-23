@@ -8,6 +8,7 @@ namespace DAL.Configurations
     {
         public void Configure(EntityTypeBuilder<Book> entity)
         {
+
             entity.ToTable("Books");
             entity.HasKey(e => e.BookId)
                   .HasName("PK__Books__3DE0C20764F95511");
@@ -24,7 +25,10 @@ namespace DAL.Configurations
                   .HasMaxLength(150);
 
             entity.Property(e => e.Price)
-                  .HasColumnType("decimal(10,2)");
+          .HasConversion(
+                money => money.Value,
+                value => new DAL.ValueObjects.Money(value))
+          .HasColumnType("decimal(10,2)");
 
             entity.HasOne(d => d.Author)
                   .WithMany(p => p.Books)
@@ -43,6 +47,8 @@ namespace DAL.Configurations
                   .HasForeignKey(d => d.PublisherId)
                   .OnDelete(DeleteBehavior.ClientSetNull)
                   .HasConstraintName("FK__Books__Publisher__693CA210");
+
         }
+
     }
 }

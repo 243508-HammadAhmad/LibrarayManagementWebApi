@@ -19,7 +19,7 @@ namespace Shared.DTO.BookDTOs;
 
     [Required]
     [OnlyDigits]
-     public int? PublishedYear { get; set; }
+     public int PublishedYear { get; set; }
     [RequiredFields]
     [Positive_No]
     public int Stock { get; set; }

@@ -6,6 +6,7 @@ using DAL.Models;
 using Shared.DTO.AuthorDTOs;
 using BAL.Exceptions;
 using Microsoft.Extensions.Logging;
+using Shared.Results;
 
 namespace BAL.Services
 {
@@ -30,22 +31,29 @@ namespace BAL.Services
         }
 
 
-        public async Task< AuthorDto?> GetByIdAsync(int id)
+        public async Task<Result< AuthorDto?>> GetByIdAsync(int id)
         {
+
+            _logger.LogInformation("Fetching Book By Its Id");
             var author = await _unitOfWork.Repository<IAuthorRepository>().GetByIdAsync(id);
+            _logger.LogInformation("Book Fetched");
 
             if (author == null)
-                throw new NotFoundException("Author Not found");
+            {
+                return Result<AuthorDto>.Failure(new Error("Author.Notfound","Notfound"));
+            }
+                
+            var dto = _mapper.Map<AuthorDto>(author);
 
-            return _mapper.Map<AuthorDto>(author);
+            return Result<AuthorDto>.Success(dto);
         }
 
-        public async  Task Add(CreateAuthorDTO dto) {
-           
-            Author author = _mapper.Map<Author>(dto);
+        public async  Task<Result> Add(CreateAuthorDTO dto) {
+
+            var author = Author.Create(dto.FullName,dto.Country);
             await _unitOfWork.Repository<IAuthorRepository>().Add(author);
            await _unitOfWork.SaveChangesAsync();
-
+            return Result.Success();
 
         }
 
@@ -55,25 +63,26 @@ namespace BAL.Services
             {
                 throw new NotFoundException("Not found");
             }
-
-            _mapper.Map(dto, author);
+            author.Update(dto.FullName,dto.Country);
+            
          
-
+            
             _unitOfWork.Repository<IAuthorRepository>().Update(author);
             await _unitOfWork.SaveChangesAsync();
 
         }
 
-        public async Task Delete(int id)
+        public async Task <Result >Delete(int id)
         { 
 
             var author =await _unitOfWork.Repository<IAuthorRepository>().GetByIdAsync(id);
             if (author == null)
-                throw new NotFoundException("Not Exists");
+                return Result.Failure(new Error("Author.not Found", "Not Found"));
 
             
             _unitOfWork.Repository<IAuthorRepository>().Delete(author);
             await _unitOfWork.SaveChangesAsync();
+            return Result.Success();
 
         }
 

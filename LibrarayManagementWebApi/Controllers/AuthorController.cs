@@ -3,6 +3,7 @@ using BAL.Exceptions;
 using BAL.IServices;
 using Microsoft.AspNetCore.Mvc;
 using Shared.DTO.AuthorDTOs;
+using Shared.Results;
 
 namespace API.Controllers
 {
@@ -26,19 +27,24 @@ namespace API.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> GetByIdAsync(int id)
         {
-            var author =await _authorService.GetByIdAsync(id);
-         
+            var result =await _authorService.GetByIdAsync(id);
 
-            if (author == null)
-                throw new NotFoundException("Author not found.");
 
-            return Ok(author);
+            if (result.IsFailure)
+                return NotFound(result.Error);
+
+            return Ok(result.Value);
         }
 
         [HttpPost]
         public async Task< IActionResult> Add(CreateAuthorDTO dto)
         {
-            await _authorService.Add(dto);
+           Result result= await _authorService.Add(dto);
+            if (result.IsFailure)
+            {
+                return BadRequest(result.Error);
+            }
+
 
             return Ok("Author Added Successfully.");
         }
@@ -54,9 +60,13 @@ namespace API.Controllers
         [HttpDelete("{id}")]
         public async Task< IActionResult> Delete(int id)
         {
-            await _authorService.Delete(id);
-
-            return Ok("Author Deleted Successfully.");
+            var result=await _authorService.Delete(id);
+            if (result.IsFailure)
+            {
+                return BadRequest(result.Error);
+            }
+            return Ok("Author deleted");
+           
         }
     }
 }

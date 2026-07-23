@@ -4,6 +4,7 @@ using BAL.IServices;
 using DAL.Interfaces;
 using DAL.Models;
 using DAL.Repositories;
+using Microsoft.Extensions.Logging;
 using Shared.DTO.BorrowBooksDTOs;
 
 namespace BAL.Services
@@ -11,6 +12,7 @@ namespace BAL.Services
     public class BorrowRecordService : IBorrowBookService
     {private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly ILogger logger;
         public BorrowRecordService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _mapper = mapper;

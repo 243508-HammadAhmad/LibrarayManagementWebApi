@@ -15,9 +15,7 @@ namespace Shared.DTO.BookDTOs
         [Positive_No]
         public int Stock { get; set; }
 
-        [RequiredFields]
-        [MaxLength(30)]
-        public int CategoryName { get; set; }
+  
 
         
     }

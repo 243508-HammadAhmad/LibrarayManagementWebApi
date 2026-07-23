@@ -10,7 +10,7 @@ namespace Shared.Validations
     {
         protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
         {
-            decimal price = (decimal)value;
+            decimal price = Convert.ToDecimal(value);
             if (price<= 0)
             {
                 return new ValidationResult("Should  Be Positive");
