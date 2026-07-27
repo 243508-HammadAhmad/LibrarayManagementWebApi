@@ -19,20 +19,22 @@ namespace BAL.Services
         }
         public string GenerateToken(User user)
         {
-            
+
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
                 new Claim(ClaimTypes.Name, user.Username),
                 new Claim(ClaimTypes.Email, user.Email),
-                new Claim(ClaimTypes.Role, user.Role)
-            };
+                new Claim(ClaimTypes.Role, user.Role.ToString())
+            };//after it jwt contains user information
+
+
             var key = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(_jwtSettings.Key));
+                Encoding.UTF8.GetBytes(_jwtSettings.Key));//create secret key using appsetting string 
 
             var credentials = new SigningCredentials(
                 key,
-                SecurityAlgorithms.HmacSha256);
+                SecurityAlgorithms.HmacSha256);//signs token using key
 
             var token = new JwtSecurityToken(
                 issuer: _jwtSettings.Issuer,
@@ -41,7 +43,7 @@ namespace BAL.Services
                 expires: DateTime.UtcNow.AddMinutes(_jwtSettings.DurationInMinutes),
                 signingCredentials: credentials);
 
-            return new JwtSecurityTokenHandler().WriteToken(token);
+            return new JwtSecurityTokenHandler().WriteToken(token);//obj to JWT string        
         }
     }
 }

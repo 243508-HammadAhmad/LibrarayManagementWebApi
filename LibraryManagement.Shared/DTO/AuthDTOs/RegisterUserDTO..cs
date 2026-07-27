@@ -17,9 +17,7 @@ namespace Shared.DTO.AuthDTOs
         public string Email { get; set; }
         [RequiredFields]
         public string Password { get; set; }
-        [Required]
-        public string Role {  get; set; }
-
+        
 
 
 

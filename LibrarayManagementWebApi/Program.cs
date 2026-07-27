@@ -107,6 +107,9 @@ builder.Services.AddAuthentication(options =>
         ClockSkew = TimeSpan.Zero
     };
 
+
+
+
     options.Events = new JwtBearerEvents
     {
         OnAuthenticationFailed = context =>
@@ -147,10 +150,16 @@ builder.Services.AddSwaggerGen(options =>
         }
     });
 });
-
+builder.Services.AddAuthorization();
 
 
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<APPDbContext>();
+
+    await API.Seeders.AdminSeeder.SeedAsync(context);
+}
 
 
 if (app.Environment.IsDevelopment())

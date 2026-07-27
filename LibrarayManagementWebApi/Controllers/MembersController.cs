@@ -1,10 +1,13 @@
 ﻿
-using Shared.DTO.MemberDTOs;
 using BAL.IServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Shared.DTO.MemberDTOs;
+using Shared.Helpers;
 
 namespace API.Controllers
 {
+    [Authorize(Roles = $"{nameof(Roles.Admin)},{nameof(Roles.User)}")]
     [Route("api/[controller]")]
     [ApiController]
     public class MemberController : ControllerBase

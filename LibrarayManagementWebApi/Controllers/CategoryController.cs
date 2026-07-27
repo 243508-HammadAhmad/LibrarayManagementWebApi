@@ -1,9 +1,12 @@
-﻿using Shared.DTO.CategoryDTOs;
-using BAL.IServices;
+﻿using BAL.IServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Shared.DTO.CategoryDTOs;
+using Shared.Helpers;
 
 namespace API.Controllers
 {
+    [Authorize(Roles = $"{nameof(Roles.Admin)},{nameof(Roles.User)}")]
     [Route("api/[controller]")]
     [ApiController]
     public class CategoryController : ControllerBase

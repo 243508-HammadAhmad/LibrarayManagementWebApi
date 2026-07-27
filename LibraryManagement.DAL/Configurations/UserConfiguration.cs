@@ -25,8 +25,9 @@ namespace DAL.Configurations
                    .HasMaxLength(255);
 
             builder.Property(u => u.Role)
-                   .IsRequired()
-                   .HasMaxLength(50);
+       .HasConversion<string>()
+       .IsRequired()
+       .HasMaxLength(50);
 
             builder.Property(u => u.PasswordHash)
                    .IsRequired()

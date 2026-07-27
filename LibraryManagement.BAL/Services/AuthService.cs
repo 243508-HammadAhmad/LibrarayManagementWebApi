@@ -49,7 +49,7 @@ namespace BAL.Services
                 dto.Email,
                 passwordHash,
                 passwordSalt,
-                dto.Role);
+                Roles.User);
 
             
             await _unitOfWork
@@ -63,9 +63,7 @@ namespace BAL.Services
 
         public async Task<Result<string>> Login(LoginDTO dto)
         {
-            var user = await _unitOfWork
-                .Repository<IUserRepository>()
-                .GetByNameAsync(dto.Username);
+            var user = await _unitOfWork.Repository<IUserRepository>().GetByNameAsync(dto.Username);
 
             if (user == null)
             {

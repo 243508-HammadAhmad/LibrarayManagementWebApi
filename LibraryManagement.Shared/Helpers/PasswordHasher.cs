@@ -23,11 +23,11 @@ public static class PasswordHasher
         byte[] storedHash,
         byte[] storedSalt)
     {
-        using var hmac = new HMACSHA512(storedSalt);
+        using var hmac = new HMACSHA512(storedSalt);//using same salt of registration at that time
 
         var computedHash = hmac.ComputeHash(
-            Encoding.UTF8.GetBytes(password));
+            Encoding.UTF8.GetBytes(password));//convert in bytes
 
-        return computedHash.SequenceEqual(storedHash);
+        return computedHash.SequenceEqual(storedHash);//compare
     }
 }

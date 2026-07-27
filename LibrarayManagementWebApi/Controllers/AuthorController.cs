@@ -4,11 +4,13 @@ using BAL.IServices;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Shared.DTO.AuthorDTOs;
+using Shared.Helpers;
 using Shared.Results;
 
 namespace API.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = nameof(Roles.Admin))]
+    
     [Route("api/[controller]")]
     [ApiController]
     public class AuthorController : ControllerBase

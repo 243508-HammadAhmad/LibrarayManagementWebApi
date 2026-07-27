@@ -1,10 +1,13 @@
 ﻿
-using Shared.DTO.BookDTOs;
 using BAL.IServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Shared.DTO.BookDTOs;
+using Shared.Helpers;
 
 namespace API.Controllers
 {
+    [Authorize(Roles = nameof(Roles.Admin))]
     [Route("api/[controller]")]
     [ApiController]
     public class BookController : ControllerBase

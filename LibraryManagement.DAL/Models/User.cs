@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Shared.Helpers;
+using System.ComponentModel.DataAnnotations;
 
 namespace DAL.Models;
 
@@ -15,7 +16,7 @@ public partial class User
 
     public byte[] PasswordSalt { get; private set; } = Array.Empty<byte>();
 
-    public string Role { get; private set; } = string.Empty;
+    public Roles Role { get; private set; }
 
     private User()
     {
@@ -26,7 +27,7 @@ public partial class User
            string email,
         byte[] passwordHash,
         byte[] passwordSalt,
-        string role)
+        Roles role)
     {
         return new User
         {
